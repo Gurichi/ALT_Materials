@@ -4,19 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Circus of Value</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0b0b0d;
-            --surface-color: #16161c;
-            --primary-color: #6366f1;
-            --primary-hover: #4f46e5;
-            --text-color: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-color: #2a2a35;
-            --accent-color: #10b981;
+            --bg-color: #1c0a0d;
+            --surface-color: #2b0e14;
+            --primary-color: #dc2626;
+            --primary-hover: #b91c1c;
+            --text-color: #fff7ed;
+            --text-muted: #d6b89a;
+            --border-color: #8a5a2b;
+            --accent-color: #fbbf24;
             --danger-color: #ef4444;
             --frenzy-color: #f59e0b;
-            --font-sans: 'Helvetica Neue', Arial, sans-serif;
+            --font-sans: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, 'Helvetica Neue', Arial, sans-serif;
         }
 
         * {
@@ -46,14 +49,31 @@
             z-index: 10;
             flex-shrink: 0;
             height: 60px;
+            position: relative;
+            background: linear-gradient(180deg, #3a0f17, #2b0e14);
+            border-bottom: 3px solid #fbbf24;
+        }
+
+        .awning {
+            position: absolute;
+            left: 0; right: 0; top: 100%;
+            height: 26px;
+            pointer-events: none;
+            background: repeating-linear-gradient(90deg, #dc2626 0 48px, #fff1d6 48px 96px);
+            -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 8px no-repeat,
+                          radial-gradient(circle at 24px 0, #000 23.5px, transparent 24px) 0 0 / 48px 26px repeat-x;
+            mask: linear-gradient(#000 0 0) 0 0 / 100% 8px no-repeat,
+                  radial-gradient(circle at 24px 0, #000 23.5px, transparent 24px) 0 0 / 48px 26px repeat-x;
+            filter: drop-shadow(0 3px 3px rgba(0,0,0,0.5));
         }
 
         h1 {
-            font-size: 1.35rem;
+            font-family: 'Rye', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+            font-size: 1.5rem;
             font-weight: 800;
-            letter-spacing: -0.03em;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
-            background: linear-gradient(to right, #6366f1, #a855f7);
+            background: linear-gradient(to right, #fde68a, #f59e0b 50%, #fde68a);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -111,7 +131,11 @@
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
-            background: radial-gradient(circle at center, #111115 0%, #050507 100%);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 226, 160, 0.38) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 52%, transparent 38%, rgba(0, 0, 0, 0.7) 100%),
+                linear-gradient(to top, #3b2412 0%, rgba(59, 36, 18, 0) 18%),
+                repeating-conic-gradient(from 0deg at 50% -25%, #8b1a1a 0deg 7.5deg, #5a0d0d 7.5deg 15deg);
             overflow: hidden;
             padding-bottom: 80px;
         }
@@ -164,20 +188,24 @@
             aspect-ratio: 1 / 1;
             border-radius: 50%;
             display: block;
-            box-shadow: 0 10px 30px #f3f4f6;
+            box-shadow: 0 0 45px rgba(251, 191, 36, 0.45), 0 14px 30px rgba(0, 0, 0, 0.65);
         }
 
-        /* 常にホイール上部に固定される矢印 */
+        /* 常にホイール上部に固定されるフラッパー（ペグに当たって「カチカチ」動く） */
         .wheel-ticker-pointer {
             position: absolute;
-            width: 0;
-            height: 100%;
-            border-left: 16px solid transparent;
-            border-right: 16px solid transparent;
-            border-top: 28px solid var(--accent-color);
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            transform-origin: 50% 17%;
+            width: 24px;              /* fixed size: does not grow in fullscreen */
+            height: 57px;
             z-index: 5;
-            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
+            pointer-events: none;
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65));
+            will-change: transform;
         }
+        .wheel-ticker-pointer svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
         .action-spin-trigger-pad {
             position: absolute;
@@ -203,7 +231,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-color: rgba(0, 0, 0, 0.85);
+            background-color: rgba(20, 5, 8, 0.88);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -216,9 +244,18 @@
 
         .overlay-modal-viewport.active { opacity: 1; pointer-events: auto; }
 
+        #global-spin-btn {
+            background: linear-gradient(180deg, #fde68a, #f59e0b);
+            color: #7f1d1d;
+            border: 3px solid #fff7d6;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+        #global-spin-btn:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); box-shadow: 0 0 22px rgba(251, 191, 36, 0.7); }
+        button.secondary { border-color: #b8862b; }
+
         .modal-card {
             background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
+            border: 2px solid #b8862b;
             border-radius: 0.75rem;
             padding: 2rem;
             max-width: 550px;
@@ -285,16 +322,81 @@
         }
 
         .winner-headline { font-size: 2rem; font-weight: 900; color: #ffffff; text-align: center; }
-        .winner-media-frame { width: 100%; max-height: 260px; object-fit: contain; border-radius: 0.5rem; background: #000; border: 1px solid var(--border-color); }
+        .winner-media-frame { width: 100%; object-fit: contain; border-radius: 0.5rem; background: #000; border: 1px solid var(--border-color); }
         .winner-paragraph { color: var(--text-muted); line-height: 1.6; font-size: 1.05rem; text-align: center; }
+
+        /* Winner card (display settings + content) */
+        .winner-card { max-width: 660px; border-color: #fbbf24; box-shadow: 0 0 50px rgba(251, 191, 36, 0.35), 0 25px 50px -12px rgba(0, 0, 0, 0.7); }
+        .winner-card::before {
+            content: '';
+            display: block;
+            flex-shrink: 0;
+            height: 14px;
+            margin: -0.75rem -0.75rem 0;
+            border-radius: 7px;
+            background: repeating-linear-gradient(90deg, #dc2626 0 22px, #fff1d6 22px 44px);
+        }
+        .winner-topbar { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; }
+        .winner-settings-panel {
+            display: none; flex-direction: column; gap: 0.75rem;
+            background: var(--bg-color); border: 1px solid var(--border-color);
+            border-radius: 0.5rem; padding: 0.75rem 1rem;
+        }
+        .winner-settings-panel.open { display: flex; }
+        .winner-checks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+        .winner-checks label, .chk-inline {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            font-size: 0.9rem; cursor: pointer; user-select: none;
+        }
+        .winner-checks input, .chk-inline input { width: 16px; height: 16px; cursor: pointer; }
+        .winner-size-row { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
+        .winner-size-row input[type=range] { flex: 1; cursor: pointer; }
+        .winner-scroll { overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1.5rem; padding-right: 0.25rem; }
+        .winner-block { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+        .winner-block + .winner-block { border-top: 1px solid var(--border-color); padding-top: 1.25rem; }
+        .winner-ja { font-weight: 900; color: #fde68a; text-shadow: 0 2px 0 #7f1d1d, 0 0 18px rgba(251, 191, 36, 0.4); text-align: center; line-height: 1.25; word-break: break-word; }
+        .winner-en { font-weight: 700; color: #fff7ed; text-align: center; line-height: 1.3; word-break: break-word; }
+        .winner-desc { color: var(--text-muted); text-align: center; line-height: 1.6; white-space: pre-line; }
+        .display-section {
+            background: var(--bg-color); border: 1px solid var(--border-color);
+            border-radius: 0.5rem; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem;
+        }
+        .display-title { font-weight: 700; color: #fde68a; font-size: 0.95rem; }
+        .display-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+        .wd-rows { display: flex; flex-direction: column; gap: 0.5rem; }
+        .wd-row { display: grid; grid-template-columns: minmax(9rem, 12rem) 1fr 3.5rem; align-items: center; gap: 0.6rem; font-size: 0.85rem; }
+        .wd-row label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; user-select: none; }
+        .wd-row input[type=checkbox] { width: 16px; height: 16px; cursor: pointer; }
+        .wd-row input[type=range] { width: 100%; cursor: pointer; }
+        .wd-row .wd-val { text-align: right; color: var(--text-color); }
+        .winner-preview-box {
+            background: #1c0a0d; border: 1px dashed #b8862b; border-radius: 0.5rem;
+            padding: 1rem; max-height: 320px; overflow: auto; display: flex; flex-direction: column; gap: 1rem;
+        }
+
+        /* Tutorial */
+        .tutorial-card { max-width: 780px; }
+        .tutorial-step { display: flex; gap: 0.9rem; align-items: flex-start; }
+        .tutorial-num {
+            flex: 0 0 2rem; height: 2rem; border-radius: 50%;
+            background: linear-gradient(180deg, #fde68a, #f59e0b); color: #7f1d1d;
+            font-weight: 800; display: flex; align-items: center; justify-content: center;
+        }
+        .tutorial-step h3 { font-size: 1.05rem; color: #fde68a; margin-bottom: 0.35rem; }
+        .tutorial-step ul { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+        .tutorial-step li { font-size: 0.92rem; line-height: 1.6; color: var(--text-color); }
+        .tutorial-step strong { color: #fbbf24; }
+        .winner-empty-hint { color: var(--text-muted); text-align: center; font-size: 0.9rem; padding: 1rem 0; }
     </style>
 </head>
 <body>
 
     <header>
+        <div class="awning"></div>
         <h1 id="app-title">The Circus of Value</h1>
         <div class="header-controls">
             <button id="lang-btn" class="secondary">日本語</button>
+            <button id="help-btn" class="secondary">? Help</button>
             <button id="open-settings-btn" class="secondary">⚙ Options / 管理</button>
         </div>
     </header>
@@ -327,19 +429,59 @@
                         <label for="elimination-toggle" id="lbl-elimination" style="cursor: pointer;">Elimination Mode</label>
                     </div>
                     <div class="toggle-container">
+                        <input type="checkbox" id="music-toggle" checked style="width: 16px; height: 16px; cursor: pointer;">
+                        <label for="music-toggle" id="lbl-music" style="cursor: pointer;">Background Music</label>
+                    </div>
+                    <div class="toggle-container">
                         <input type="checkbox" id="sound-toggle" checked style="width: 16px; height: 16px; cursor: pointer;">
-                        <label for="sound-toggle" id="lbl-sound" style="cursor: pointer;">Sound FX & Music</label>
+                        <label for="sound-toggle" id="lbl-sound" style="cursor: pointer;">Sound Effects</label>
                     </div>
                     <div style="display: flex; align-items: center; gap: 0.5rem;">
                         <button id="reset-eliminated-btn" class="secondary" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Reset Eliminations</button>
                     </div>
                 </div>
 
-                <!-- Label Font Size -->
-                <div style="display:flex; align-items:center; gap:0.75rem; background:var(--bg-color); border:1px solid var(--border-color); padding:0.75rem; border-radius:0.5rem; flex-wrap:wrap;">
-                    <label id="lbl-font-size" for="font-size-slider" style="font-size:0.85rem; color:var(--text-muted); white-space:nowrap;">Wheel Label Size:</label>
-                    <input type="range" id="font-size-slider" min="10" max="48" value="22" style="flex:1; min-width:100px; cursor:pointer;">
-                    <span id="font-size-value" style="font-size:0.85rem; color:var(--text-color); min-width:2.5rem; text-align:right;">22px</span>
+                <!-- Wheel text sizes (Japanese and English separately) -->
+                <div style="display:flex; flex-direction:column; gap:0.6rem; background:var(--bg-color); border:1px solid var(--border-color); padding:0.75rem; border-radius:0.5rem;">
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <label id="lbl-font-size" for="font-size-slider" style="font-size:0.85rem; color:var(--text-muted); min-width:11rem;">Wheel Text Size (JA):</label>
+                        <input type="range" id="font-size-slider" min="10" max="60" value="26" style="flex:1; min-width:100px; cursor:pointer;">
+                        <span id="font-size-value" style="font-size:0.85rem; color:var(--text-color); min-width:2.75rem; text-align:right;">26px</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <label id="lbl-font-size-en" for="font-size-slider-en" style="font-size:0.85rem; color:var(--text-muted); min-width:11rem;">Wheel Text Size (EN):</label>
+                        <input type="range" id="font-size-slider-en" min="8" max="50" value="16" style="flex:1; min-width:100px; cursor:pointer;">
+                        <span id="font-size-value-en" style="font-size:0.85rem; color:var(--text-color); min-width:2.75rem; text-align:right;">16px</span>
+                    </div>
+                </div>
+
+                <!-- Volumes -->
+                <div style="display:flex; flex-direction:column; gap:0.6rem; background:var(--bg-color); border:1px solid var(--border-color); padding:0.75rem; border-radius:0.5rem;">
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <label id="lbl-music-vol" for="music-volume-slider" style="font-size:0.85rem; color:var(--text-muted); min-width:8rem;">Music Volume:</label>
+                        <input type="range" id="music-volume-slider" min="0" max="100" value="45" style="flex:1; cursor:pointer;">
+                        <span id="music-volume-value" style="font-size:0.85rem; min-width:2.75rem; text-align:right;">45%</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <label id="lbl-sfx-vol" for="sfx-volume-slider" style="font-size:0.85rem; color:var(--text-muted); min-width:8rem;">Effects Volume:</label>
+                        <input type="range" id="sfx-volume-slider" min="0" max="100" value="70" style="flex:1; cursor:pointer;">
+                        <span id="sfx-volume-value" style="font-size:0.85rem; min-width:2.75rem; text-align:right;">70%</span>
+                    </div>
+                </div>
+
+                <!-- Which languages appear on the wheel -->
+                <div style="display:flex; align-items:center; gap:1.25rem; background:var(--bg-color); border:1px solid var(--border-color); padding:0.75rem; border-radius:0.5rem; flex-wrap:wrap;">
+                    <span id="lbl-wheel-show" style="font-size:0.85rem; color:var(--text-muted);">Show on wheel:</span>
+                    <label class="chk-inline"><input type="checkbox" id="wheel-show-ja" checked> <span id="lbl-wheel-ja">日本語</span></label>
+                    <label class="chk-inline"><input type="checkbox" id="wheel-show-en" checked> <span id="lbl-wheel-en">English</span></label>
+                </div>
+
+                <!-- Winner card display (what to show + size of each part) -->
+                <div class="display-section">
+                    <div id="lbl-wd-title" class="display-title">Winner Card Display</div>
+                    <div id="wd-rows" class="wd-rows"></div>
+                    <div id="lbl-wd-preview" class="display-sub">Live preview</div>
+                    <div id="winner-preview" class="winner-preview-box"></div>
                 </div>
 
                 <!-- Manual Frenzy Allocation Setup -->
@@ -350,6 +492,12 @@
                         <input type="number" id="frenzy-wheels-input" min="1" max="4" value="1" style="width: 60px; padding: 0.25rem; background: var(--bg-color); border: 1px solid var(--border-color); color: #fff; border-radius: 0.25rem;">
                         <button id="apply-frenzy-btn" class="frenzy" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;">Apply Split</button>
                     </div>
+                </div>
+
+                <!-- Bulk actions -->
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <button id="swap-all-btn" class="secondary" style="font-size:0.8rem; padding:0.4rem 0.8rem;">⇄ Swap all labels</button>
+                    <button id="remove-all-btn" class="danger" style="font-size:0.8rem; padding:0.4rem 0.8rem;">Remove all contents</button>
                 </div>
 
                 <!-- Dynamic Reactive Content Segment Rows -->
@@ -367,14 +515,27 @@
 
     <!-- WINNER NOTIFICATION POPUP MODAL -->
     <div class="overlay-modal-viewport" id="winner-modal">
-        <div class="modal-card">
-            <div style="display:flex; justify-content:flex-end;">
+        <div class="modal-card winner-card">
+            <div class="winner-topbar">
                 <button id="winner-lang-btn" class="secondary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">日本語</button>
             </div>
-            <h2 class="winner-headline" id="winner-title">Chosen!</h2>
-            <img class="winner-media-frame" id="winner-img" src="" alt="Winner Visualization Data">
-            <p class="winner-paragraph" id="winner-desc"></p>
+
+            <div class="winner-scroll" id="winner-content"></div>
             <button id="winner-close-btn" style="padding: 0.75rem; font-size: 1rem; width: 100%;">OK</button>
+        </div>
+    </div>
+
+    <!-- TUTORIAL / HELP -->
+    <div class="overlay-modal-viewport" id="tutorial-modal">
+        <div class="modal-card tutorial-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem; gap:0.5rem;">
+                <h2 id="tutorial-title" style="font-size:1.25rem; font-weight:700; color:#fde68a;">How to Use</h2>
+                <div style="display:flex; gap:0.5rem;">
+                    <button id="tutorial-lang-btn" class="secondary" style="font-size:0.8rem; padding:0.4rem 0.8rem;">日本語</button>
+                    <button id="tutorial-close-btn" style="font-size:0.8rem; padding:0.4rem 0.8rem;">Close</button>
+                </div>
+            </div>
+            <div class="modal-scroll-pane" id="tutorial-content"></div>
         </div>
     </div>
 
@@ -386,8 +547,40 @@
                 language: 'en',
                 soundEnabled: true,
                 eliminationMode: false,
-                labelFontSize: 22
+                labelFontSize: 26,
+                labelFontSizeEn: 16,
+                wheelShowJa: true,
+                wheelShowEn: true,
+                showImage: true,
+                showJa: true,
+                showEn: true,
+                showDescJa: true,
+                showDescEn: true,
+                winnerImgSize: 240,
+                winnerJaSize: 36,
+                winnerEnSize: 22,
+                winnerDescJaSize: 16,
+                winnerDescEnSize: 14,
+                musicEnabled: true,
+                sfxEnabled: true,
+                musicVolume: 45,
+                sfxVolume: 70
             };
+
+            this.fontStack = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,"Helvetica Neue",Arial,sans-serif';
+            this.labelCache = new Map();
+            this.winnerRowCfg = [
+                { check: 'showImage',   size: 'winnerImgSize',    min: 80, max: 500, step: 10, def: 240, en: 'Image height',      ja: '画像の高さ' },
+                { check: 'showJa',      size: 'winnerJaSize',     min: 16, max: 120, step: 1,  def: 36,  en: 'Japanese title',    ja: '日本語タイトル' },
+                { check: 'showEn',      size: 'winnerEnSize',     min: 12, max: 100, step: 1,  def: 22,  en: 'English title',     ja: '英語タイトル' },
+                { check: 'showDescJa',  size: 'winnerDescJaSize', min: 10, max: 80,  step: 1,  def: 16,  en: 'Description (JA)',  ja: '説明文（日本語）' },
+                { check: 'showDescEn',  size: 'winnerDescEnSize', min: 10, max: 80,  step: 1,  def: 14,  en: 'Description (EN)',  ja: '説明文（英語）' }
+            ];
+            this.wdRows = [];
+            this.colorCache = new Map();
+            const cc = document.createElement('canvas');
+            cc.width = cc.height = 1;
+            this.colorCtx = cc.getContext('2d', { willReadFrequently: true });
 
 	const initialWheels = JSON.parse("[1, 2, 3, 4]");
 
@@ -406,7 +599,21 @@
 
             // Global Web Audio Synthesis Setup
             this.audioCtx = null;
-            this.synthTimeout = null;
+            this.musicRunning = false;
+            this.musicMode = 'idle';
+            this.musicDucked = false;
+            // 8-bar circus galop (C major): tuba bass, off-beat horns, calliope lead, marching drums
+            const _ = null;
+            this.musicBars = [
+                { root: 48, fifth: 55, chord: [64, 67, 72], mel: [84,_,79,_,76,_,79,_, 84,_,79,_,76,77,78,79] },
+                { root: 48, fifth: 55, chord: [64, 67, 72], mel: [84,_,88,_,84,_,79,_, 76,_,79,_,84,_,_,_] },
+                { root: 43, fifth: 50, chord: [62, 65, 71], mel: [83,_,79,_,74,_,79,_, 83,_,79,_,74,77,79,83] },
+                { root: 48, fifth: 55, chord: [64, 67, 72], mel: [84,_,_,_,79,_,76,_, 72,_,76,_,79,_,84,_] },
+                { root: 41, fifth: 48, chord: [65, 69, 72], mel: [81,_,77,_,72,_,77,_, 81,_,77,_,72,74,76,77] },
+                { root: 45, fifth: 52, chord: [64, 69, 72], mel: [81,_,76,_,72,_,76,_, 81,_,76,_,72,74,76,81] },
+                { root: 43, fifth: 50, chord: [62, 65, 71], mel: [83,81,79,77,76,74,72,71, 74,_,77,_,79,_,83,_] },
+                { root: 48, fifth: 55, chord: [64, 67, 72], mel: [84,_,_,_,79,_,_,_, 84,_,79,_,84,_,_,_] }
+            ];
 
             this.initDOM();
             this.loadSystemSettings();
@@ -425,9 +632,19 @@
                 settingsModalTitle: document.getElementById('settings-modal-title'),
                 addItemBtn: document.getElementById('add-item-btn'),
                 itemsListContainer: document.getElementById('items-list-container'),
+                swapAllBtn: document.getElementById('swap-all-btn'),
+                removeAllBtn: document.getElementById('remove-all-btn'),
                 eliminationToggle: document.getElementById('elimination-toggle'),
                 lblElimination: document.getElementById('lbl-elimination'),
                 soundToggle: document.getElementById('sound-toggle'),
+                musicToggle: document.getElementById('music-toggle'),
+                lblMusic: document.getElementById('lbl-music'),
+                lblMusicVol: document.getElementById('lbl-music-vol'),
+                lblSfxVol: document.getElementById('lbl-sfx-vol'),
+                musicVolumeSlider: document.getElementById('music-volume-slider'),
+                musicVolumeValue: document.getElementById('music-volume-value'),
+                sfxVolumeSlider: document.getElementById('sfx-volume-slider'),
+                sfxVolumeValue: document.getElementById('sfx-volume-value'),
                 lblSound: document.getElementById('lbl-sound'),
                 resetEliminatedBtn: document.getElementById('reset-eliminated-btn'),
                 frenzyWheelsInput: document.getElementById('frenzy-wheels-input'),
@@ -437,6 +654,9 @@
                 fontSizeSlider: document.getElementById('font-size-slider'),
                 fontSizeValue: document.getElementById('font-size-value'),
                 lblFontSize: document.getElementById('lbl-font-size'),
+                fontSizeSliderEn: document.getElementById('font-size-slider-en'),
+                fontSizeValueEn: document.getElementById('font-size-value-en'),
+                lblFontSizeEn: document.getElementById('lbl-font-size-en'),
                 exportBtn: document.getElementById('export-btn'),
                 importBtn: document.getElementById('import-btn'),
                 importFileHidden: document.getElementById('import-file-hidden'),
@@ -444,87 +664,319 @@
                 globalStopBtn: document.getElementById('global-stop-btn'),
                 wheelsGrid: document.getElementById('wheels-grid'),
                 winnerModal: document.getElementById('winner-modal'),
-                winnerTitle: document.getElementById('winner-title'),
-                winnerImg: document.getElementById('winner-img'),
-                winnerDesc: document.getElementById('winner-desc'),
+                winnerContent: document.getElementById('winner-content'),
+                helpBtn: document.getElementById('help-btn'),
+                tutorialModal: document.getElementById('tutorial-modal'),
+                tutorialTitle: document.getElementById('tutorial-title'),
+                tutorialContent: document.getElementById('tutorial-content'),
+                tutorialLangBtn: document.getElementById('tutorial-lang-btn'),
+                tutorialCloseBtn: document.getElementById('tutorial-close-btn'),
+                winnerRowsHost: document.getElementById('wd-rows'),
+                winnerPreview: document.getElementById('winner-preview'),
+                lblWdTitle: document.getElementById('lbl-wd-title'),
+                lblWdPreview: document.getElementById('lbl-wd-preview'),
+                wheelShowJa: document.getElementById('wheel-show-ja'),
+                wheelShowEn: document.getElementById('wheel-show-en'),
+                lblWheelShow: document.getElementById('lbl-wheel-show'),
+                lblWheelJa: document.getElementById('lbl-wheel-ja'),
+                lblWheelEn: document.getElementById('lbl-wheel-en'),
                 winnerCloseBtn: document.getElementById('winner-close-btn'),
                 winnerLangBtn: document.getElementById('winner-lang-btn')
             };
+            this.buildWinnerDisplayUI();
         }
 
-        // --- WEB AUDIO API NODE GENERATORS ---
+        // --- AUDIO ENGINE (everything is synthesized with Web Audio, no files needed) ---
         initAudioContext() {
-            if (this.audioCtx) return;
-            this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (!this.audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                const ctx = new AC();
+                this.audioCtx = ctx;
+
+                this.masterComp = ctx.createDynamicsCompressor();
+                this.masterComp.threshold.value = -14;
+                this.masterComp.knee.value = 20;
+                this.masterComp.ratio.value = 6;
+                this.masterComp.attack.value = 0.005;
+                this.masterComp.release.value = 0.2;
+                this.masterComp.connect(ctx.destination);
+
+                this.musicBus = ctx.createGain();
+                this.sfxBus = ctx.createGain();
+                this.musicBus.connect(this.masterComp);
+                this.sfxBus.connect(this.masterComp);
+
+                const len = ctx.sampleRate * 2;
+                const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+                this.noiseBuffer = buf;
+
+                this.applyVolumes(true);
+            }
+            if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
         }
 
-        playTickSound() {
-            if (!this.settings.soundEnabled || !this.audioCtx) return;
+        applyVolumes(immediate) {
+            if (!this.audioCtx) return;
+            const s = this.settings;
+            const mv = Math.max(0, Math.min(100, Number(s.musicVolume) || 0)) / 100;
+            const sv = Math.max(0, Math.min(100, Number(s.sfxVolume) || 0)) / 100;
+            const m = (s.musicEnabled ? mv : 0) * 0.7 * (this.musicDucked ? 0.3 : 1);
+            const f = s.sfxEnabled ? sv : 0;
+            const t = this.audioCtx.currentTime;
+            if (immediate) {
+                this.musicBus.gain.value = m;
+                this.sfxBus.gain.value = f;
+            } else {
+                this.musicBus.gain.setTargetAtTime(m, t, 0.08);
+                this.sfxBus.gain.setTargetAtTime(f, t, 0.03);
+            }
+        }
+
+        setDuck(on) {
+            this.musicDucked = on;
+            this.applyVolumes();
+        }
+
+        midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+        tone(freq, t, dur, o = {}) {
+            const ctx = this.audioCtx;
+            const { type = 'sine', gain = 0.1, bus = this.sfxBus, attack = 0.005, endFreq = null, lp = null } = o;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(endFreq, 1), t + dur);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(gain, t + attack);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            if (lp) {
+                const f = ctx.createBiquadFilter();
+                f.type = 'lowpass';
+                f.frequency.value = lp;
+                osc.connect(f); f.connect(g);
+            } else {
+                osc.connect(g);
+            }
+            g.connect(bus);
+            osc.start(t);
+            osc.stop(t + dur + 0.05);
+        }
+
+        noise(t, dur, o = {}) {
+            const ctx = this.audioCtx;
+            const { gain = 0.1, type = 'highpass', freq = 6000, endFreq = null, q = 0.7, bus = this.sfxBus } = o;
+            const src = ctx.createBufferSource();
+            src.buffer = this.noiseBuffer;
+            const f = ctx.createBiquadFilter();
+            f.type = type;
+            f.Q.value = q;
+            f.frequency.setValueAtTime(freq, t);
+            if (endFreq) f.frequency.exponentialRampToValueAtTime(Math.max(endFreq, 20), t + dur);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(gain, t + Math.min(0.01, dur / 3));
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            src.connect(f); f.connect(g); g.connect(bus);
+            src.start(t, Math.random() * 1.5);
+            src.stop(t + dur + 0.05);
+        }
+
+        // ---- Sound effects ----
+        playTickSound(velocity = 10) {
+            if (!this.settings.sfxEnabled || !this.audioCtx) return;
             try {
-                const osc = this.audioCtx.createOscillator();
-                const gain = this.audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(650, this.audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(100, this.audioCtx.currentTime + 0.035);
-                gain.gain.setValueAtTime(0.12, this.audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, this.audioCtx.currentTime + 0.035);
-                osc.connect(gain);
-                gain.connect(this.audioCtx.destination);
-                osc.start();
-                osc.stop(this.audioCtx.currentTime + 0.035);
+                const t = this.audioCtx.currentTime;
+                const v = Math.min(Math.abs(velocity), 30) / 30;
+                const f = 700 + v * 500;
+                this.tone(f, t, 0.05, { type: 'triangle', gain: 0.22, endFreq: f * 0.45 });
+                this.noise(t, 0.02, { gain: 0.1, freq: 3000 });
             } catch (e) {}
         }
 
+        // Trumpet / brass-section voice: two detuned saws, a "blat" filter attack, a small pitch scoop and vibrato
+        brass(freq, t, dur, gain = 0.08) {
+            const ctx = this.audioCtx;
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(gain, t + 0.03);
+            g.gain.setValueAtTime(gain, t + Math.max(0.04, dur - 0.12));
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+            const lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.Q.value = 2;
+            lp.frequency.setValueAtTime(500, t);
+            lp.frequency.exponentialRampToValueAtTime(3200, t + 0.06);
+            lp.frequency.exponentialRampToValueAtTime(1800, t + Math.max(0.1, dur));
+            lp.connect(g);
+            g.connect(this.sfxBus);
+
+            const lfo = ctx.createOscillator();
+            lfo.frequency.value = 5.5;
+            const lfoGain = ctx.createGain();
+            lfoGain.gain.setValueAtTime(0, t);
+            lfoGain.gain.linearRampToValueAtTime(freq * 0.008, t + Math.min(0.4, dur * 0.6));
+            lfo.connect(lfoGain);
+
+            [0, 7].forEach(cents => {
+                const o = ctx.createOscillator();
+                o.type = 'sawtooth';
+                o.detune.value = cents;
+                o.frequency.setValueAtTime(freq * 0.95, t);
+                o.frequency.linearRampToValueAtTime(freq, t + 0.05);
+                lfoGain.connect(o.frequency);
+                o.connect(lp);
+                o.start(t);
+                o.stop(t + dur + 0.05);
+            });
+            lfo.start(t);
+            lfo.stop(t + dur + 0.05);
+        }
+
+        playSfx(name) {
+            if (!this.settings.sfxEnabled || !this.audioCtx) return;
+            try {
+                const t = this.audioCtx.currentTime;
+                switch (name) {
+                    case 'click':
+                        this.tone(880, t, 0.07, { type: 'sine', gain: 0.12, endFreq: 640 });
+                        break;
+                    case 'whoosh':
+                        this.noise(t, 0.75, { type: 'bandpass', freq: 300, endFreq: 3500, q: 1.2, gain: 0.25 });
+                        this.tone(160, t, 0.65, { type: 'sawtooth', gain: 0.05, endFreq: 520, lp: 1200 });
+                        break;
+                    case 'brake':
+                        this.noise(t, 0.4, { type: 'bandpass', freq: 3000, endFreq: 250, q: 1.2, gain: 0.22 });
+                        this.tone(400, t, 0.35, { type: 'triangle', gain: 0.1, endFreq: 90 });
+                        break;
+                    case 'win': {
+                        // Circus fanfare: drum roll + bugle call "ta-ta-ta-TAAA!" + big brass chord + cymbal crash
+                        const mf = n => this.midiToFreq(n);
+                        // snare drum roll (builds up)
+                        for (let i = 0; i < 13; i++) {
+                            const g = 0.04 + i * 0.012;
+                            this.noise(t + i * 0.035, 0.07, { type: 'bandpass', freq: 1900, q: 0.8, gain: g });
+                        }
+                        // bugle call
+                        this.brass(mf(67), t,        0.13, 0.09);   // G4
+                        this.brass(mf(72), t + 0.14, 0.13, 0.09);   // C5
+                        this.brass(mf(76), t + 0.28, 0.13, 0.09);   // E5
+                        // big final chord
+                        const tf = t + 0.46;
+                        [60, 64, 67, 72, 76].forEach(n => this.brass(mf(n), tf, 1.15, 0.05));
+                        this.brass(mf(79), tf, 1.15, 0.07);          // trumpet on top (G5)
+                        this.tone(mf(48), tf, 0.9, { type: 'sawtooth', gain: 0.22, lp: 600 });   // tuba
+                        // bass drum, snare and cymbal crash on the hit
+                        this.tone(130, tf, 0.3, { type: 'sine', gain: 0.5, endFreq: 40 });
+                        this.noise(tf, 0.16, { type: 'bandpass', freq: 1900, q: 0.8, gain: 0.22 });
+                        this.noise(tf, 1.5, { type: 'highpass', freq: 6000, gain: 0.15 });
+                        this.noise(tf, 0.9, { type: 'bandpass', freq: 9000, q: 0.6, gain: 0.07 });
+                        break;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        // ---- Background music (carnival "oompah" loop; speeds up and adds drums while spinning) ----
+        startMusic() {
+            if (!this.settings.musicEnabled || !this.audioCtx || this.musicRunning) return;
+            this.musicRunning = true;
+            this.musicStep = 0;
+            this.musicNextTime = this.audioCtx.currentTime + 0.1;
+            this.musicTimer = setInterval(() => this.scheduleMusic(), 40);
+        }
+
+        stopMusic() {
+            if (this.musicTimer) clearInterval(this.musicTimer);
+            this.musicTimer = null;
+            this.musicRunning = false;
+        }
+
+        scheduleMusic() {
+            const ctx = this.audioCtx;
+            if (!ctx || !this.musicRunning) return;
+            if (this.musicNextTime < ctx.currentTime - 0.3) this.musicNextTime = ctx.currentTime + 0.05;
+            while (this.musicNextTime < ctx.currentTime + 0.2) {
+                const bpm = this.musicMode === 'spin' ? 164 : 126;
+                this.musicStepDur = 60 / bpm / 4;
+                try { this.playMusicStep(this.musicStep, this.musicNextTime); } catch (e) {}
+                this.musicNextTime += this.musicStepDur;
+                this.musicStep = (this.musicStep + 1) % 128;
+            }
+        }
+
+        // Bright, slightly breathy fairground-organ voice
+        calliope(m, t, dur, spin) {
+            const bus = this.musicBus;
+            const f = this.midiToFreq(m);
+            const g = spin ? 1 : 0.7;
+            this.tone(f, t, dur, { type: 'sawtooth', gain: 0.032 * g, bus, lp: 3800, attack: 0.008 });
+            this.tone(f * 1.004, t, dur, { type: 'square', gain: 0.022 * g, bus, lp: 3200, attack: 0.008 });
+            if (spin) this.tone(f * 2, t, dur, { type: 'square', gain: 0.012, bus, lp: 5000, attack: 0.008 });
+            this.noise(t, 0.03, { type: 'bandpass', freq: 3500, q: 1, gain: 0.012 * g, bus });
+        }
+
+        playMusicStep(step, t) {
+            const spin = this.musicMode === 'spin';
+            const bus = this.musicBus;
+            const sd = this.musicStepDur || 0.12;
+            const bar = Math.floor(step / 16) % 8;
+            const s = step % 16;
+            const B = this.musicBars[bar];
+
+            // Tuba "oom" on every beat (root, fifth, root, fifth)
+            if (s % 4 === 0) {
+                const note = (s % 8 === 0) ? B.root : B.fifth;
+                this.tone(this.midiToFreq(note), t, sd * 2.2, { type: 'sawtooth', gain: 0.2, bus, lp: 520 });
+                this.tone(this.midiToFreq(note - 12), t, sd * 2.2, { type: 'sine', gain: 0.16, bus });
+            }
+            // Off-beat horn "pah"
+            if (s % 4 === 2) {
+                B.chord.forEach(n => this.tone(this.midiToFreq(n), t, sd * 1.3, { type: 'square', gain: spin ? 0.02 : 0.015, bus, lp: 2600 }));
+            }
+            // Calliope melody (+ glockenspiel sparkle while spinning)
+            const m = B.mel[s];
+            if (m != null) {
+                this.calliope(m, t, sd * 1.7, spin);
+                if (spin && s % 4 === 0) this.tone(this.midiToFreq(m + 24), t, 0.35, { type: 'sine', gain: 0.022, bus });
+            }
+
+            // Bass drum on beats 1 & 3
+            if (s % 8 === 0) this.tone(140, t, 0.13, { type: 'sine', gain: spin ? 0.42 : 0.3, bus, endFreq: 45 });
+            // Snare backbeat + roll into the loop turnaround
+            const roll = bar === 7 && s >= 8;
+            if (roll || s === 4 || s === 12) {
+                const sg = roll ? 0.05 + (s - 8) * 0.014 : (spin ? 0.15 : 0.09);
+                this.noise(t, 0.11, { type: 'bandpass', freq: 1900, q: 0.8, gain: sg, bus });
+                this.tone(220, t, 0.07, { type: 'triangle', gain: sg * 0.5, bus });
+            }
+            if (spin && s % 2 === 0) this.noise(t, 0.03, { type: 'highpass', freq: 8000, gain: 0.045, bus });
+            // Cymbal crash at the top of each half of the loop
+            if (s === 0 && (bar === 0 || bar === 4)) {
+                this.noise(t, bar === 0 ? 1.3 : 0.8, { type: 'highpass', freq: 5500, gain: bar === 0 ? 0.09 : 0.05, bus });
+            }
+        }
+
+        // Called when wheels start / stop spinning
         playFrenzyMusic() {
-            if (!this.settings.soundEnabled || !this.audioCtx) return;
-            this.stopFrenzyMusic();
-
-            const playSequence = () => {
-                let anySpinning = this.wheelsState.some(w => w.isSpinning && !w.isDragging);
-                if (!anySpinning) return;
-
-                try {
-                    const osc = this.audioCtx.createOscillator();
-                    const gain = this.audioCtx.createGain();
-                    
-                    const maxV = Math.max(...this.wheelsState.map(w => Math.abs(w.angularVelocity)));
-                    const pitchFreq = 220 + Math.min(maxV * 14, 320);
-
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(pitchFreq, this.audioCtx.currentTime);
-                    osc.frequency.linearRampToValueAtTime(pitchFreq * 1.2, this.audioCtx.currentTime + 0.09);
-                    gain.gain.setValueAtTime(0.03, this.audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, this.audioCtx.currentTime + 0.1);
-                    
-                    osc.connect(gain);
-                    gain.connect(this.audioCtx.destination);
-                    osc.start();
-                    osc.stop(this.audioCtx.currentTime + 0.1);
-                } catch (e) {}
-
-                const nextBeats = Math.max(50, Math.min(300, 180 / (Math.max(...this.wheelsState.map(w => Math.abs(w.angularVelocity))) || 1)));
-                this.synthTimeout = setTimeout(playSequence, nextBeats);
-            };
-            playSequence();
+            this.musicMode = 'spin';
+            this.playSfx('whoosh');
         }
 
         stopFrenzyMusic() {
-            if (this.synthTimeout) {
-                clearTimeout(this.synthTimeout);
-                this.synthTimeout = null;
-            }
+            this.musicMode = 'idle';
         }
 
         toggleLanguage() {
             this.settings.language = this.settings.language === 'en' ? 'ja' : 'en';
             this.updateLanguageUI();
             this.saveSystemSettings();
-            // Re-render winner modal if it is currently visible
             if (this.lastWinners && this.lastWinners.length > 0 && this.els.winnerModal.classList.contains('active')) {
-                const isJa = this.settings.language === 'ja';
-                this.els.winnerTitle.textContent = this.lastWinners.map(w => isJa ? w.item.text.ja : w.item.text.en).join(" + ");
-                const combinedDesc = this.lastWinners.map(w => (isJa ? w.item.desc.ja : w.item.desc.en)).join("\n\n");
-                this.els.winnerDesc.innerHTML = combinedDesc.replace(/\n/g, "<br>");
+                this.renderWinnerCard();
             }
         }
 
@@ -536,22 +988,41 @@
             this.els.openSettingsBtn.textContent = isJa ? '⚙ オプション / 管理' : '⚙ Options / 管理';
             this.els.settingsModalTitle.textContent = isJa ? '設定 ＆ コンテンツ管理' : 'Configuration & Contents';
             this.els.addItemBtn.textContent = isJa ? '+ 項目を追加' : '+ Add Item';
-            this.els.closeSettingsBtn.textContent = isJa ? '閉じる' : 'Close';
-            this.els.lblElimination.textContent = isJa ? 'イリミネーションモード（当選した項目を自動除外）' : 'Elimination Mode';
-            this.els.lblSound.textContent = isJa ? '効果音 ＆ BGM' : 'Sound FX & Music';
-            this.els.resetEliminatedBtn.textContent = isJa ? '除外状態をリセット' : 'Reset Eliminations';
-            this.els.lblFrenzyTitle.textContent = isJa ? 'フレンジーモード設定（ホイールの手動分割）' : 'Frenzy Mode Configuration (Manual Split)';
-            this.els.lblSplitCount.textContent = isJa ? 'ホイールの分割数:' : 'Number of Wheels:';
-            this.els.applyFrenzyBtn.textContent = isJa ? '分割を適用' : 'Apply Split';
-            this.els.lblFontSize.textContent = isJa ? 'ラベル文字サイズ:' : 'Wheel Label Size:';
+            this.els.swapAllBtn.textContent = isJa ? '⇄ すべてのラベルを入れ替え' : '⇄ Swap all labels';
+            this.els.removeAllBtn.textContent = isJa ? 'すべての項目を削除' : 'Remove all contents';
             this.els.exportBtn.textContent = isJa ? 'JSONエクスポート' : 'Export JSON';
             this.els.importBtn.textContent = isJa ? 'JSONインポート' : 'Import JSON';
             this.els.globalSpinBtn.textContent = isJa ? 'ホイールを回す' : 'Spin Wheel';
             this.els.globalStopBtn.textContent = isJa ? '止める' : 'Stop';
+            this.els.closeSettingsBtn.textContent = isJa ? '閉じる' : 'Close';
+            this.els.lblElimination.textContent = isJa ? 'イリミネーションモード（当選した項目を自動除外）' : 'Elimination Mode';
+            this.els.lblSound.textContent = isJa ? '効果音' : 'Sound Effects';
+            this.els.lblMusic.textContent = isJa ? 'BGM（背景音楽）' : 'Background Music';
+            this.els.lblMusicVol.textContent = isJa ? 'BGM音量:' : 'Music Volume:';
+            this.els.lblSfxVol.textContent = isJa ? '効果音の音量:' : 'Effects Volume:';
+            this.els.resetEliminatedBtn.textContent = isJa ? '除外状態をリセット' : 'Reset Eliminations';
+            this.els.lblFrenzyTitle.textContent = isJa ? 'フレンジーモード設定（ホイールの手動分割）' : 'Frenzy Mode Configuration (Manual Split)';
+            this.els.lblSplitCount.textContent = isJa ? 'ホイールの分割数:' : 'Number of Wheels:';
+            this.els.applyFrenzyBtn.textContent = isJa ? '分割を適用' : 'Apply Split';
+            this.els.lblFontSize.textContent = isJa ? 'ホイール文字サイズ（日本語）:' : 'Wheel Text Size (JA):';
+            this.els.lblFontSizeEn.textContent = isJa ? 'ホイール文字サイズ（英語）:' : 'Wheel Text Size (EN):';
+            this.els.lblWheelShow.textContent = isJa ? 'ホイールに表示:' : 'Show on wheel:';
+            this.els.lblWheelJa.textContent = isJa ? '日本語' : 'Japanese';
+            this.els.lblWheelEn.textContent = isJa ? '英語' : 'English';
+            this.els.helpBtn.textContent = isJa ? '？ 使い方' : '? Help';
+            this.els.lblWdTitle.textContent = isJa ? '当選カードの表示設定（表示する項目と文字サイズ）' : 'Winner Card Display (what to show & size)';
+            this.els.lblWdPreview.textContent = isJa ? 'ライブプレビュー' : 'Live preview';
+            this.wdRows.forEach(r => { r.lbl.textContent = isJa ? r.cfg.ja : r.cfg.en; });
+            this.els.tutorialTitle.textContent = isJa ? '使い方ガイド' : 'How to Use';
+            this.els.tutorialLangBtn.textContent = isJa ? 'English' : '日本語';
+            this.els.tutorialCloseBtn.textContent = isJa ? '閉じる' : 'Close';
+            this.renderTutorial();
             this.els.winnerCloseBtn.textContent = isJa ? '確定' : 'OK';
 
             this.renderContentsList();
             this.drawAllWheels();
+            if (this.lastWinners && this.lastWinners.length > 0 && this.els.winnerModal.classList.contains('active')) this.renderWinnerCard();
+            this.renderWinnerPreview();
         }
 
         renderContentsList() {
@@ -582,7 +1053,10 @@
                         <span style="font-weight:700; font-size:0.85rem; color:${item.color};">
                             ID: ${item.id} ${item.eliminated ? (isJa ? ' [除外済み]' : ' [Eliminated]') : ''}
                         </span>
-                        <button class="danger delete-btn" style="padding:0.2rem 0.5rem; font-size:0.75rem;">${isJa ? '削除' : 'Delete'}</button>
+                        <div style="display:flex; gap:0.4rem;">
+                            <button class="secondary swap-btn" type="button" title="${isJa ? '英語と日本語のラベルを入れ替える' : 'Swap the English and Japanese labels'}" style="padding:0.2rem 0.5rem; font-size:0.75rem;">${isJa ? '⇄ ラベル入れ替え' : '⇄ Swap labels'}</button>
+                            <button class="danger delete-btn" style="padding:0.2rem 0.5rem; font-size:0.75rem;">${isJa ? '削除' : 'Delete'}</button>
+                        </div>
 
                     </div>
                     <div class="inputs-matrix-layout">
@@ -606,7 +1080,7 @@
                             <label>${isJa ? 'メディア（画像URL、またはファイル）' : 'Media Link, URL, or Image'}</label>
                             <div class="flex-row-input">
                                 <input type="text" class="input-link" placeholder="https://..." value="${item.image.startsWith('data:') ? '[Base64 Data]' : item.image}">
-                                <button class="secondary img-upload-btn" type="button" style="white-space:nowrap; font-size:0.75rem; padding:0.5rem 0.65rem;">File</button>
+                                <button class="secondary img-upload-btn" type="button" style="white-space:nowrap; font-size:0.75rem; padding:0.5rem 0.65rem;">${isJa ? 'ファイル' : 'File'}</button>
                                 <input type="file" class="item-file-input" accept="image/*" style="display:none;">
                             </div>
                         </div>
@@ -624,6 +1098,42 @@
                 `;
                 this.els.itemsListContainer.appendChild(row);
             });
+        }
+
+        swapAllLabels() {
+            this.items.forEach(item => {
+                const tmp = item.text.en;
+                item.text.en = item.text.ja;
+                item.text.ja = tmp;
+            });
+            this.renderContentsList();
+            this.drawAllWheels();
+            this.renderWinnerPreview();
+        }
+
+        removeAllItems() {
+            if (this.items.length === 0) return;
+            const msg = this.settings.language === 'ja'
+                ? 'ホイールのすべての項目を削除しますか？ この操作は元に戻せません。\n（バックアップが必要な場合は、先に「JSONエクスポート」を押してください。）'
+                : 'Remove ALL items from the wheel? This cannot be undone.\n(Tip: press Export JSON first if you want a backup.)';
+            if (!confirm(msg)) return;
+            this.items = [];
+            this.lastWinners = [];
+            this.renderContentsList();
+            this.drawAllWheels();
+            this.renderWinnerPreview();
+            this.saveSystemSettings();
+        }
+
+        swapLabels(id) {
+            const item = this.items.find(i => i.id === id);
+            if (!item) return;
+            const tmp = item.text.en;
+            item.text.en = item.text.ja;
+            item.text.ja = tmp;
+            this.renderContentsList();
+            this.drawAllWheels();
+            this.renderWinnerPreview();
         }
 
         addNewItem() {
@@ -681,8 +1191,26 @@
                 frame.className = 'single-wheel-frame';
                 frame.innerHTML = `
                     <div class="wheel-wrapper">
-                        <div class="wheel-ticker-pointer"></div>
-                        <canvas id="surface-canvas-${i}" class="app-render-surface" width="800" height="800"></canvas>
+                        <div class="wheel-ticker-pointer">
+                            <svg viewBox="0 0 28 66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="blade-${i}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#f87171"/>
+                                        <stop offset="1" stop-color="#991b1b"/>
+                                    </linearGradient>
+                                    <radialGradient id="hub-${i}" cx="0.35" cy="0.3" r="0.8">
+                                        <stop offset="0" stop-color="#fef3c7"/>
+                                        <stop offset="1" stop-color="#d97706"/>
+                                    </radialGradient>
+                                </defs>
+                                <path d="M7 13 L21 13 L14.9 62 Q14 65 13.1 62 Z" fill="#3a0f17" stroke="#3a0f17" stroke-width="5.5" stroke-linejoin="round"/>
+                                <path d="M7 13 L21 13 L14.9 62 Q14 65 13.1 62 Z" fill="url(#blade-${i})" stroke="#fff7ed" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M14 17 L14 55" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" stroke-linecap="round"/>
+                                <circle cx="14" cy="11" r="8" fill="url(#hub-${i})" stroke="#3a0f17" stroke-width="2.5"/>
+                                <circle cx="14" cy="11" r="3" fill="#7f1d1d"/>
+                            </svg>
+                        </div>
+                        <canvas id="surface-canvas-${i}" class="app-render-surface" width="1200" height="1200"></canvas>
                     </div>
                 `;
                 this.els.wheelsGrid.appendChild(frame);
@@ -698,7 +1226,9 @@
                     isSpinning: false,
                     lastAngle: 0,
                     lastMoveTime: 0,
-                    velocitySamples: []
+                    velocitySamples: [],
+                    pointerEl: frame.querySelector('.wheel-ticker-pointer'),
+                    flapA: 0, flapV: 0, flapIdx: null, flapSegs: 0, flapPrev: 0, flapShown: null
                 });
             }
             this.drawAllWheels();
@@ -708,8 +1238,112 @@
             this.wheelsState.forEach(w => this.drawSingleWheelInstance(w));
         }
 
+        // ---------- Label helpers ----------
+        fontString(fs, weight) {
+            return `${weight} ${fs}px ${this.fontStack}`;
+        }
+
+        // Picks white or dark text depending on the segment color.
+        getLabelColors(color) {
+            if (this.colorCache.has(color)) return this.colorCache.get(color);
+            let result = { fill: '#ffffff', stroke: 'rgba(0,0,0,0.6)' };
+            try {
+                const c = this.colorCtx;
+                c.clearRect(0, 0, 1, 1);
+                c.fillStyle = '#000000';
+                c.fillStyle = color;
+                c.fillRect(0, 0, 1, 1);
+                const d = c.getImageData(0, 0, 1, 1).data;
+                const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+                const L = 0.2126 * lin(d[0]) + 0.7152 * lin(d[1]) + 0.0722 * lin(d[2]);
+                if (L > 0.3) result = { fill: '#111111', stroke: 'rgba(255,255,255,0.65)' };
+            } catch (e) {}
+            this.colorCache.set(color, result);
+            return result;
+        }
+
+        wrapText(ctx, text, maxW, maxLines) {
+            text = (text || '').trim();
+            if (!text) return [];
+            if (ctx.measureText(text).width <= maxW) return [text];
+            const hasSpace = /\s/.test(text);
+            const tokens = hasSpace ? text.split(/\s+/) : Array.from(text);
+            const sep = hasSpace ? ' ' : '';
+            const lines = [];
+            let cur = '';
+            for (const t of tokens) {
+                const test = cur ? cur + sep + t : t;
+                if (!cur || ctx.measureText(test).width <= maxW) cur = test;
+                else { lines.push(cur); cur = t; }
+            }
+            if (cur) lines.push(cur);
+            if (lines.length > maxLines) {
+                lines.length = maxLines;
+                let last = lines[maxLines - 1];
+                while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+                lines[maxLines - 1] = last + '…';
+            }
+            return lines;
+        }
+
+        // Tries to fit the label (JA big, EN smaller) into the wedge; shrinks / wraps as needed.
+        tryFitLabel(ctx, ja, en, baseFs, baseEn, arc, outerX, innerX, useJa, useEn) {
+            const maxW = outerX - innerX;
+            const tanHalf = Math.tan(Math.min(arc / 2, 1.3));
+            let last = null;
+            for (let scale = 1; scale >= 0.3; scale -= 0.05) {
+                const jaFs = Math.max(9, baseFs * scale);
+                const enFs = Math.max(8, baseEn * scale);
+                const lines = [];
+                if (useJa && ja) {
+                    ctx.font = this.fontString(jaFs, 800);
+                    this.wrapText(ctx, ja, maxW, 2).forEach(t => lines.push({ t, fs: jaFs, weight: 800, w: ctx.measureText(t).width }));
+                }
+                if (useEn && en) {
+                    ctx.font = this.fontString(enFs, 600);
+                    this.wrapText(ctx, en, maxW, 2).forEach(t => lines.push({ t, fs: enFs, weight: 600, w: ctx.measureText(t).width }));
+                }
+                if (lines.length === 0) return null;
+                const widest = Math.max(...lines.map(l => l.w));
+                const height = lines.reduce((sum, l) => sum + l.fs * 1.2, 0);
+                const rIn = Math.max(outerX - widest, 20);
+                const allowed = 2 * rIn * tanHalf * 0.92;
+                last = { lines, height, ok: widest <= maxW + 0.5 && height <= allowed };
+                if (last.ok) return last;
+            }
+            return last;
+        }
+
+        getLabelLayout(ctx, item, total, arc, outerX, innerX) {
+            const s = this.settings;
+            const ja = (item.text && item.text.ja) || '';
+            const en = (item.text && item.text.en) || '';
+            let showJa = !!s.wheelShowJa, showEn = !!s.wheelShowEn;
+            if (!showJa && !showEn) showJa = true;
+            const fs = parseInt(s.labelFontSize) || 26;
+            const fsEn = parseInt(s.labelFontSizeEn) || 16;
+            const key = [item.id, ja, en, fs, fsEn, total, showJa, showEn].join('|');
+            if (this.labelCache.has(key)) return this.labelCache.get(key);
+
+            let layout = this.tryFitLabel(ctx, ja, en, fs, fsEn, arc, outerX, innerX, showJa, showEn);
+            // Too crowded for both languages? Keep the readable one (Japanese first).
+            if (layout && !layout.ok && showJa && showEn && ja) {
+                const jaOnly = this.tryFitLabel(ctx, ja, en, fs, fsEn, arc, outerX, innerX, true, false);
+                if (jaOnly && jaOnly.ok) layout = jaOnly;
+            }
+            // If the chosen language is empty for this item, fall back to the other one.
+            if (!layout) layout = this.tryFitLabel(ctx, ja, en, fs, fsEn, arc, outerX, innerX, !showJa || !ja ? true : showJa, true);
+            if (!layout) layout = { lines: [], height: 0, ok: true };
+
+            if (this.labelCache.size > 800) this.labelCache.clear();
+            this.labelCache.set(key, layout);
+            return layout;
+        }
+
         drawSingleWheelInstance(wState) {
             const ctx = wState.ctx;
+            const S = wState.canvas.width / 800;
+            ctx.setTransform(S, 0, 0, S, 0, 0);
             ctx.clearRect(0, 0, 800, 800);
 
             const activeSegments = this.items.filter(item => item.wheels.includes(wState.index) && !item.eliminated);
@@ -717,17 +1351,20 @@
 
             if (total === 0) {
                 ctx.save();
-                ctx.fillStyle = "#16161c";
+                ctx.fillStyle = "#2b0e14";
                 ctx.beginPath(); ctx.arc(400, 400, 380, 0, Math.PI * 2); ctx.fill();
                 ctx.textAlign = "center"; ctx.textBaseline = "middle";
-                ctx.fillStyle = "var(--text-muted)"; ctx.font = "bold 24px sans-serif";
+                ctx.fillStyle = "#9ca3af"; ctx.font = this.fontString(24, 700);
                 ctx.fillText(this.settings.language === 'ja' ? "選択可能な項目がありません" : "No Items Available", 400, 400);
                 ctx.restore();
                 return;
             }
 
             const arcSize = (Math.PI * 2) / total;
-            const radius = 380;
+            const radius = 346;
+            const outerX = radius - 24;
+            const innerX = 52;
+            const maxW = outerX - innerX;
 
             ctx.save();
             ctx.translate(400, 400);
@@ -744,27 +1381,120 @@
                 ctx.closePath();
                 ctx.fillStyle = item.color;
                 ctx.fill();
-                ctx.lineWidth = 2;
-                ctx.strokeStyle = "rgba(11,11,13,0.35)";
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = "rgba(255,241,214,0.55)";
                 ctx.stroke();
+
+                const layout = this.getLabelLayout(ctx, item, total, arcSize, outerX, innerX);
+                const colors = this.getLabelColors(item.color);
 
                 ctx.save();
                 ctx.rotate(startAngle + arcSize / 2);
                 ctx.textAlign = "right";
                 ctx.textBaseline = "middle";
-                ctx.fillStyle = "#ffffff";
-                const fs = parseInt(this.settings.labelFontSize) || 22;
-                ctx.font = `bold ${fs}px Helvetica Neue, Arial, sans-serif`;
-                
-                const txt = this.settings.language === 'ja' ? item.text.ja : item.text.en;
-                const truncated = txt.length > 14 ? txt.substring(0, 12) + "..." : txt;
-                ctx.fillText(truncated, radius - 35, 0);
+                ctx.lineJoin = "round";
+                let y = -layout.height / 2;
+                layout.lines.forEach(l => {
+                    const cy = y + l.fs * 0.6;
+                    ctx.font = this.fontString(l.fs, l.weight);
+                    ctx.lineWidth = Math.max(2, l.fs * 0.14);
+                    ctx.strokeStyle = colors.stroke;
+                    ctx.strokeText(l.t, outerX, cy, maxW);
+                    ctx.fillStyle = colors.fill;
+                    ctx.fillText(l.t, outerX, cy, maxW);
+                    y += l.fs * 1.2;
+                });
                 ctx.restore();
             }
             ctx.restore();
 
-            ctx.beginPath(); ctx.arc(400, 400, 32, 0, Math.PI * 2); ctx.fillStyle = "#16161c"; ctx.fill();
-            ctx.lineWidth = 4; ctx.strokeStyle = "var(--primary-color)"; ctx.stroke();
+            this.drawWheelRim(ctx);
+            this.drawWheelHub(ctx);
+        }
+
+        // Gold rim with chasing marquee bulbs
+        drawWheelRim(ctx) {
+            const chase = Math.floor(Date.now() / 220) % 3;
+            const g = ctx.createRadialGradient(400, 400, 346, 400, 400, 398);
+            g.addColorStop(0, '#78350f');
+            g.addColorStop(0.25, '#fbbf24');
+            g.addColorStop(0.65, '#f59e0b');
+            g.addColorStop(1, '#78350f');
+            ctx.beginPath();
+            ctx.arc(400, 400, 398, 0, Math.PI * 2);
+            ctx.arc(400, 400, 346, 0, Math.PI * 2, true);
+            ctx.fillStyle = g;
+            ctx.fill();
+
+            const n = 30, r = 372;
+            for (let i = 0; i < n; i++) {
+                const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+                const x = 400 + Math.cos(a) * r, y = 400 + Math.sin(a) * r;
+                const on = (i + chase) % 3 === 0;
+                ctx.beginPath();
+                ctx.arc(x, y, 9, 0, Math.PI * 2);
+                if (on) { ctx.shadowColor = '#fde047'; ctx.shadowBlur = 16; }
+                ctx.fillStyle = on ? '#fffbe6' : '#a16207';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#78350f';
+                ctx.stroke();
+            }
+        }
+
+        drawWheelHub(ctx) {
+            const g = ctx.createRadialGradient(394, 394, 4, 400, 400, 40);
+            g.addColorStop(0, '#fef3c7');
+            g.addColorStop(1, '#d97706');
+            ctx.beginPath(); ctx.arc(400, 400, 40, 0, Math.PI * 2);
+            ctx.fillStyle = g; ctx.fill();
+            ctx.lineWidth = 5; ctx.strokeStyle = '#7f1d1d'; ctx.stroke();
+            // red star
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+                const rad = i % 2 === 0 ? 22 : 9;
+                const a = -Math.PI / 2 + (i * Math.PI) / 5;
+                const x = 400 + Math.cos(a) * rad, y = 400 + Math.sin(a) * rad;
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = '#dc2626'; ctx.fill();
+        }
+
+        // The pointer is a springy flapper: every peg (slice border) that passes under it pushes it
+        // sideways, then it springs back with a little wobble, like a real prize wheel.
+        updateFlapper(w) {
+            const el = w.pointerEl;
+            if (!el) return;
+            const segs = this.items.filter(i => i.wheels.includes(w.index) && !i.eliminated).length;
+            if (segs > 0) {
+                const arc = (Math.PI * 2) / segs;
+                const idx = Math.floor((1.5 * Math.PI - w.currentAngle) / arc);
+                if (w.flapIdx !== null && w.flapSegs === segs && idx !== w.flapIdx) {
+                    const d = w.currentAngle - w.flapPrev;
+                    if (d !== 0) {
+                        const dir = d > 0 ? 1 : -1;
+                        w.flapA = -dir * Math.min(32, 12 + Math.min(Math.abs(d), 10) * 3);
+                        w.flapV = 0;
+                    }
+                }
+                w.flapIdx = idx;
+                w.flapSegs = segs;
+            } else {
+                w.flapIdx = null;
+            }
+            w.flapPrev = w.currentAngle;
+
+            // spring + damping
+            w.flapV += (-0.30 * w.flapA - 0.36 * w.flapV);
+            w.flapA += w.flapV;
+            if (Math.abs(w.flapA) < 0.02 && Math.abs(w.flapV) < 0.02) { w.flapA = 0; w.flapV = 0; }
+
+            if (w.flapShown !== w.flapA) {
+                el.style.transform = `translateX(-50%) rotate(${w.flapA.toFixed(2)}deg)`;
+                w.flapShown = w.flapA;
+            }
         }
 
         startPhysicsLoop() {
@@ -772,14 +1502,15 @@
                 this.wheelsState.forEach(w => {
                     if (!w.isDragging && Math.abs(w.angularVelocity) > 0) {
                         const prevAngle = w.currentAngle;
-                        w.angularVelocity *= 0.984; // 摩擦係数
+                        w.angularVelocity *= 0.975; // 摩擦係数 (slightly stronger = stops sooner)
+                        if (Math.abs(w.angularVelocity) < 0.04) w.angularVelocity *= 0.95; // no long slow crawl at the end
                         w.currentAngle += w.angularVelocity;
 
                         const activeSegments = this.items.filter(item => item.wheels.includes(w.index) && !item.eliminated);
                         if (activeSegments.length > 0) {
                             const arcSize = (Math.PI * 2) / activeSegments.length;
-                            if (Math.floor(prevAngle / arcSize) !== Math.floor(w.currentAngle / arcSize)) {
-                                this.playTickSound();
+                            if (Math.floor((1.5 * Math.PI - prevAngle) / arcSize) !== Math.floor((1.5 * Math.PI - w.currentAngle) / arcSize)) {
+                                this.playTickSound(w.angularVelocity);
                             }
                         }
 
@@ -798,6 +1529,7 @@
                         this.drawSingleWheelInstance(w);
                     }
                 });
+                this.wheelsState.forEach(w => this.updateFlapper(w));
                 requestAnimationFrame(step);
             };
             requestAnimationFrame(step);
@@ -898,6 +1630,7 @@
 
         triggerGlobalSpin() {
             this.initAudioContext();
+            if (!this.items.some(i => !i.eliminated)) return; // nothing to spin
             this.wheelsState.forEach(w => {
                 w.isDragging = false;
                 w.isSpinning = true;
@@ -909,6 +1642,7 @@
         }
 
         triggerGlobalStop() {
+            this.playSfx('brake');
             this.wheelsState.forEach(w => {
                 if (w.isSpinning) {
                     // Rapidly decelerate to near-zero
@@ -936,21 +1670,8 @@
 
             if (winners.length === 0) return;
 
-            const primary = winners[0].item;
-            const isJa = this.settings.language === 'ja';
-            
-            let combinedTitle = winners.map(w => isJa ? w.item.text.ja : w.item.text.en).join(" + ");
-            let combinedDesc = winners.map(w => (isJa ? w.item.desc.ja : w.item.desc.en)).join("\n\n");
-
-            this.els.winnerTitle.textContent = combinedTitle;
-            this.els.winnerDesc.innerHTML = combinedDesc.replace(/\n/g, "<br>");
-
-            if (primary.image && primary.image.trim() !== "") {
-                this.els.winnerImg.src = primary.image;
-                this.els.winnerImg.style.display = "block";
-            } else {
-                this.els.winnerImg.style.display = "none";
-            }
+            this.lastWinners = winners;
+            this.renderWinnerCard();
 
             if (this.settings.eliminationMode) {
                 winners.forEach(w => w.item.eliminated = true);
@@ -959,14 +1680,244 @@
                 this.saveSystemSettings();
             }
 
-            this.lastWinners = winners;
             this.triggerConfetti();
             this.els.winnerModal.classList.add('active');
             
         }
 
+        // ---- Winner-card display controls (checkbox + size slider for every part) ----
+        buildWinnerDisplayUI() {
+            const host = this.els.winnerRowsHost;
+            host.innerHTML = '';
+            this.wdRows = [];
+            this.winnerRowCfg.forEach(cfg => {
+                const row = document.createElement('div');
+                row.className = 'wd-row';
+                const label = document.createElement('label');
+                const chk = document.createElement('input');
+                chk.type = 'checkbox';
+                const lbl = document.createElement('span');
+                lbl.textContent = cfg.en;
+                label.appendChild(chk); label.appendChild(lbl);
+                const slider = document.createElement('input');
+                slider.type = 'range';
+                slider.min = cfg.min; slider.max = cfg.max; slider.step = cfg.step; slider.value = cfg.def;
+                const val = document.createElement('span');
+                val.className = 'wd-val';
+                val.textContent = cfg.def + 'px';
+                row.appendChild(label); row.appendChild(slider); row.appendChild(val);
+                host.appendChild(row);
+
+                chk.addEventListener('change', () => {
+                    this.settings[cfg.check] = chk.checked;
+                    this.refreshWinnerViews();
+                    this.saveSystemSettings();
+                });
+                slider.addEventListener('input', () => {
+                    this.settings[cfg.size] = parseInt(slider.value);
+                    val.textContent = slider.value + 'px';
+                    this.refreshWinnerViews();
+                    this.saveSystemSettings();
+                });
+                this.wdRows.push({ cfg, chk, slider, val, lbl });
+            });
+        }
+
+        refreshWinnerViews() {
+            if (this.lastWinners && this.lastWinners.length > 0 && this.els.winnerModal.classList.contains('active')) this.renderWinnerCard();
+            this.renderWinnerPreview();
+        }
+
+        renderWinnerPreview() {
+            if (!this.els.winnerPreview) return;
+            const first = (this.lastWinners && this.lastWinners[0] && this.lastWinners[0].item)
+                || this.items.find(i => !i.eliminated) || this.items[0];
+            this.renderWinnerCard(this.els.winnerPreview, first ? [{ item: first, wheelIndex: 1 }] : []);
+        }
+
+        renderWinnerCard(box = this.els.winnerContent, winners = (this.lastWinners || [])) {
+            const s = this.settings;
+            box.innerHTML = '';
+            const descJa = s.showDescJa, descEn = s.showDescEn;
+            const size = (k, d) => (parseInt(s[k]) || d);
+
+            const addText = (parent, cls, text, px) => {
+                if (!text || !String(text).trim()) return false;
+                const el = document.createElement('div');
+                el.className = cls;
+                el.style.fontSize = px + 'px';
+                el.textContent = text;
+                parent.appendChild(el);
+                return true;
+            };
+
+            let anything = false;
+            winners.forEach(w => {
+                const item = w.item;
+                const text = item.text || {};
+                const desc = item.desc || {};
+                const block = document.createElement('div');
+                block.className = 'winner-block';
+
+                if (s.showImage && item.image && item.image.trim() !== '') {
+                    const img = document.createElement('img');
+                    img.className = 'winner-media-frame';
+                    img.style.height = size('winnerImgSize', 240) + 'px';
+                    img.src = item.image;
+                    img.alt = text.en || text.ja || '';
+                    block.appendChild(img);
+                    anything = true;
+                }
+                if (s.showJa && addText(block, 'winner-ja', text.ja, size('winnerJaSize', 36))) anything = true;
+                if (s.showEn && addText(block, 'winner-en', text.en, size('winnerEnSize', 22))) anything = true;
+                if (descJa && addText(block, 'winner-desc', desc.ja, size('winnerDescJaSize', 16))) anything = true;
+                if (descEn && addText(block, 'winner-desc', desc.en, size('winnerDescEnSize', 14))) anything = true;
+                if (block.children.length) box.appendChild(block);
+            });
+
+            if (!anything) {
+                const hint = document.createElement('div');
+                hint.className = 'winner-empty-hint';
+                hint.textContent = s.language === 'ja' ? '表示する項目が選択されていません（オプション → 当選カードの表示設定）' : 'Nothing selected to display (Options → Winner Card Display).';
+                box.appendChild(hint);
+            }
+        }
+
+        // ---- Tutorial ----
+        getTutorialData() {
+            return {
+                en: [
+                    { t: 'Spin the wheel', i: [
+                        'Press the gold **Spin Wheel** button. You can also grab the wheel with the mouse (or your finger) and flick it.',
+                        'Press **Stop** if you want the wheel to slow down faster.' ] },
+                    { t: 'How the winner is picked', i: [
+                        'Every slice is the same size, so every item has the same chance.',
+                        'The spin is random. When the wheel stops, the slice the red pointer at the top points to is the winner.',
+                        'The **Stop** button only slows the wheel down. It does not choose the winner.' ] },
+                    { t: 'The winner card', i: [
+                        'A card shows the result, with confetti and a fanfare. Press **OK** to close it.',
+                        'You can choose what the card shows and how big it is in Options (see step 8).' ] },
+                    { t: 'Open Options', i: [
+                        'Press **⚙ Options / 管理** at the top right. This opens **Configuration & Contents**, where everything is set up.',
+                        'Press **Close** when you are done. Changes are saved automatically.' ] },
+                    { t: 'Add and edit items', i: [
+                        'Press **+ Add Item** to add a slice. Press **Delete** to remove one.',
+                        'Type the **Label** in English and Japanese. This is the text on the wheel.',
+                        'Type the **Description** in English and Japanese. This is shown on the winner card.',
+                        'To add a picture, paste an image link, or press **File** and choose a picture.',
+                        'Use the color box to change the color of the slice.',
+                        '**Remove all contents** deletes every item (it asks you first). Press **Export JSON** before that if you want a backup.' ] },
+                    { t: 'Typed the languages the wrong way round?', i: [
+                        'Press **⇄ Swap labels** on that item. The English and Japanese labels change places.',
+                        'To fix every item at once, press **⇄ Swap all labels** above the list.' ] },
+                    { t: 'Elimination mode (no repeats)', i: [
+                        'Tick **Elimination Mode**. Each winner is taken off the wheel, so nobody is picked twice.',
+                        'Press **Reset Eliminations** to put everyone back.' ] },
+                    { t: 'Choose what is shown, and how big', i: [
+                        '**Show on wheel:** tick Japanese and/or English. Use the two **Wheel Text Size** sliders to make the Japanese and English text bigger or smaller.',
+                        'If there are many items, the text gets smaller by itself so it fits in the slice.',
+                        '**Winner Card Display:** tick the parts you want on the winner card (picture, titles, descriptions). Each part has its own size slider.',
+                        'The **Live preview** shows how the winner card will look.' ] },
+                    { t: 'Use several wheels at once', i: [
+                        'Set **Number of Wheels** (1 to 4) and press **Apply Split**.',
+                        'On each item, tick **W1 to W4** to choose which wheels it is on.',
+                        'Press Spin. All wheels spin together, and the winner card shows one result for each wheel.' ] },
+                    { t: 'Sound', i: [
+                        'Turn **Background Music** and **Sound Effects** on or off. Each one has its own volume slider.',
+                        'The browser only plays sound after you click the page once. If it is quiet, click anywhere and check the computer volume.' ] },
+                    { t: 'Save and share (Export / Import)', i: [
+                        'Your items and settings are saved automatically in this browser, on this computer. Nothing is sent over the internet.',
+                        '**Export JSON** downloads a file with all your items. Keep it as a backup.',
+                        '**Import JSON** loads that file again, for example on another computer. It replaces the items you have now.' ] },
+                    { t: 'Handy tips', i: [
+                        'Press **English / 日本語** at the top right to change the language of the screen.',
+                        'Press **? Help** any time to see this guide again.',
+                        'On a classroom projector, press **F11** for full screen.' ] }
+                ],
+                ja: [
+                    { t: 'ホイールを回す', i: [
+                        '金色の**「ホイールを回す」**ボタンを押します。マウス（または指）でホイールをつかんで、はじいても回せます。',
+                        'もっと早く止めたいときは**「止める」**を押します。' ] },
+                    { t: '当選者の決まり方', i: [
+                        'どの項目も同じ大きさなので、当たる確率はみんな同じです。',
+                        '回り方はランダムです。止まったとき、上にある赤いポインターが指している項目が当選です。',
+                        '**「止める」**ボタンは、ホイールを遅くするだけです。当選者を選ぶわけではありません。' ] },
+                    { t: '当選カード', i: [
+                        '結果がカードで表示されます（紙吹雪とファンファーレ付き）。**「確定」**を押すと閉じます。',
+                        'カードに何を表示するか、どのくらいの大きさにするかは、オプションで変更できます（手順8を見てください）。' ] },
+                    { t: 'オプションを開く', i: [
+                        '右上の**「⚙ オプション / 管理」**を押します。**設定＆コンテンツ管理**が開き、ここですべての設定ができます。',
+                        '終わったら**「閉じる」**を押します。変更は自動で保存されます。' ] },
+                    { t: '項目を追加・編集する', i: [
+                        '**「+ 項目を追加」**で項目を増やします。**「削除」**で取り除きます。',
+                        '**ラベル**を英語と日本語で入力します。ホイールに表示される文字です。',
+                        '**説明文**を英語と日本語で入力します。当選カードに表示されます。',
+                        '画像を入れるには、画像のリンクを貼り付けるか、**「ファイル」**を押して画像を選びます。',
+                        'カラーボックスで項目の色を変えられます。',
+                        '**「すべての項目を削除」**を押すと、全項目を削除します（先に確認が出ます）。バックアップが必要なら、先に**「JSONエクスポート」**を押してください。' ] },
+                    { t: '英語と日本語を逆に入力してしまったら', i: [
+                        'その項目の**「⇄ ラベル入れ替え」**を押します。英語と日本語のラベルが入れ替わります。',
+                        'すべての項目をまとめて直すには、リストの上にある**「⇄ すべてのラベルを入れ替え」**を押します。' ] },
+                    { t: 'イリミネーションモード（重複なし）', i: [
+                        '**「イリミネーションモード」**にチェックを入れます。当選した項目はホイールから外れるので、同じ人が2回選ばれません。',
+                        '**「除外状態をリセット」**を押すと、全員がホイールに戻ります。' ] },
+                    { t: '表示する内容と大きさを選ぶ', i: [
+                        '**ホイールに表示：**日本語・英語をチェックで選びます。2つの**ホイール文字サイズ**のスライダーで、日本語と英語の文字の大きさを別々に変えられます。',
+                        '項目が多いときは、文字が自動で小さくなって、枠に収まります。',
+                        '**当選カードの表示設定：**当選カードに出したい部分（画像・タイトル・説明文）をチェックで選びます。それぞれに大きさのスライダーがあります。',
+                        '**ライブプレビュー**で、当選カードの見た目を確認できます。' ] },
+                    { t: '複数のホイールを同時に使う', i: [
+                        '**「ホイールの分割数」**（1〜4）を決めて、**「分割を適用」**を押します。',
+                        '各項目の**W1〜W4**にチェックを入れて、どのホイールに入れるかを選びます。',
+                        '回すと、すべてのホイールが同時に回ります。当選カードにはホイールごとの結果が出ます。' ] },
+                    { t: 'サウンド', i: [
+                        '**「BGM（背景音楽）」**と**「効果音」**をオン・オフできます。音量スライダーもそれぞれにあります。',
+                        'ブラウザは、ページを一度クリックしないと音が出ません。音が小さいときは、ページをクリックして、パソコンの音量も確認してください。' ] },
+                    { t: '保存と共有（エクスポート／インポート）', i: [
+                        '項目と設定は、このパソコンのこのブラウザに自動で保存されます。インターネットには送信されません。',
+                        '**「JSONエクスポート」**を押すと、すべての項目が入ったファイルがダウンロードされます。バックアップとして保管してください。',
+                        '**「JSONインポート」**で、そのファイルをもう一度読み込めます（別のパソコンでもOK）。今ある項目は置き換わります。' ] },
+                    { t: '便利なヒント', i: [
+                        '右上の**「English / 日本語」**で、画面の言語を切り替えられます。',
+                        '**「？ 使い方」**を押すと、いつでもこのガイドを見られます。',
+                        '教室のプロジェクターでは、**F11**キーで全画面になります。' ] }
+                ]
+            };
+        }
+
+        renderTutorial() {
+            const host = this.els.tutorialContent;
+            if (!host) return;
+            host.innerHTML = '';
+            const steps = this.getTutorialData()[this.settings.language === 'ja' ? 'ja' : 'en'];
+            const rich = (el, text) => {
+                text.split('**').forEach((part, idx) => {
+                    if (!part) return;
+                    if (idx % 2 === 1) { const b = document.createElement('strong'); b.textContent = part; el.appendChild(b); }
+                    else el.appendChild(document.createTextNode(part));
+                });
+            };
+            steps.forEach((st, n) => {
+                const row = document.createElement('div');
+                row.className = 'tutorial-step';
+                const num = document.createElement('div');
+                num.className = 'tutorial-num';
+                num.textContent = n + 1;
+                const body = document.createElement('div');
+                const h = document.createElement('h3');
+                h.textContent = st.t;
+                const ul = document.createElement('ul');
+                st.i.forEach(line => { const li = document.createElement('li'); rich(li, line); ul.appendChild(li); });
+                body.appendChild(h); body.appendChild(ul);
+                row.appendChild(num); row.appendChild(body);
+                host.appendChild(row);
+            });
+        }
+
         triggerConfetti() {
-            const colors = ['#6366f1', '#10b981', '#ef4444', '#eab308', '#ec4899', '#3b82f6'];
+            this.playSfx('win');
+            this.setDuck(true);
+            const colors = ['#dc2626', '#fbbf24', '#fff1d6', '#2563eb', '#16a34a', '#ec4899'];
             const particles = [];
             const canvas = document.createElement('canvas');
             Object.assign(canvas.style, {
@@ -1029,16 +1980,52 @@
             if (savedCount) { this.wheelCount = parseInt(savedCount) || 1; this.els.frenzyWheelsInput.value = this.wheelCount; }
             if (savedConfig) {
                 try {
-                    this.settings = { ...this.settings, ...JSON.parse(savedConfig) };
+                    const saved = JSON.parse(savedConfig);
+                    if (saved.soundEnabled === false && saved.sfxEnabled === undefined) { saved.sfxEnabled = false; saved.musicEnabled = false; }
+                    if (saved.showDesc !== undefined && saved.showDescJa === undefined) { saved.showDescJa = saved.showDesc; saved.showDescEn = saved.showDesc; }
+                    if (saved.winnerFontSize !== undefined && saved.winnerJaSize === undefined) {
+                        const b = saved.winnerFontSize;
+                        saved.winnerJaSize = b;
+                        saved.winnerEnSize = Math.round(b * 0.62);
+                        saved.winnerDescJaSize = Math.max(13, Math.round(b * 0.45));
+                        saved.winnerDescEnSize = Math.max(12, Math.round(b * 0.4));
+                    }
+                    if (saved.labelFontSize !== undefined && saved.labelFontSizeEn === undefined) saved.labelFontSizeEn = Math.max(10, Math.round(saved.labelFontSize * 0.62));
+                    this.settings = { ...this.settings, ...saved };
                     if (!this.settings.labelFontSize || isNaN(this.settings.labelFontSize)) this.settings.labelFontSize = 22;
-                    this.els.soundToggle.checked = this.settings.soundEnabled;
                     this.els.eliminationToggle.checked = this.settings.eliminationMode;
                     this.els.fontSizeSlider.value = this.settings.labelFontSize;
                     this.els.fontSizeValue.textContent = this.settings.labelFontSize + 'px';
                 } catch (e) {}
             }
+            this.syncDisplayControls();
         }
 
+        syncDisplayControls() {
+            const s = this.settings;
+            if (!parseInt(s.labelFontSize)) s.labelFontSize = 26;
+            if (!parseInt(s.labelFontSizeEn)) s.labelFontSizeEn = 16;
+            this.els.fontSizeSlider.value = s.labelFontSize;
+            this.els.fontSizeValue.textContent = s.labelFontSize + 'px';
+            this.els.fontSizeSliderEn.value = s.labelFontSizeEn;
+            this.els.fontSizeValueEn.textContent = s.labelFontSizeEn + 'px';
+            this.els.wheelShowJa.checked = !!s.wheelShowJa;
+            this.els.wheelShowEn.checked = !!s.wheelShowEn;
+            this.wdRows.forEach(r => {
+                if (!parseInt(s[r.cfg.size])) s[r.cfg.size] = r.cfg.def;
+                r.chk.checked = !!s[r.cfg.check];
+                r.slider.value = s[r.cfg.size];
+                r.val.textContent = s[r.cfg.size] + 'px';
+            });
+            this.els.soundToggle.checked = !!s.sfxEnabled;
+            this.els.musicToggle.checked = !!s.musicEnabled;
+            this.els.musicVolumeSlider.value = s.musicVolume;
+            this.els.musicVolumeValue.textContent = s.musicVolume + '%';
+            this.els.sfxVolumeSlider.value = s.sfxVolume;
+            this.els.sfxVolumeValue.textContent = s.sfxVolume + '%';
+        }
+
+        // (Export = download a backup file of all items. Import = load such a file.)
         exportToJSON() {
             const str = JSON.stringify(this.items, null, 2);
             const blob = new Blob([str], { type: 'application/json' });
@@ -1068,7 +2055,7 @@
                         alert(this.settings.language === 'ja' ? '無効な形式です。2項目以上必要です。' : 'Invalid data format. Minimum 2 items required.');
                     }
                 } catch (err) {
-                    alert('JSON Parse Error');
+                    alert(this.settings.language === 'ja' ? 'ファイルを読み込めませんでした。' : 'Could not read this file.');
                 }
             };
             reader.readAsText(file);
@@ -1090,18 +2077,63 @@
 
             this.els.openSettingsBtn.addEventListener('click', () => this.els.settingsModal.classList.add('active'));
             this.els.closeSettingsBtn.addEventListener('click', () => this.els.settingsModal.classList.remove('active'));
-            this.els.winnerCloseBtn.addEventListener('click', () => this.els.winnerModal.classList.remove('active'));
+            this.els.winnerCloseBtn.addEventListener('click', () => { this.els.winnerModal.classList.remove('active'); this.setDuck(false); });
 
             this.els.eliminationToggle.addEventListener('change', (e) => {
                 this.settings.eliminationMode = e.target.checked;
                 this.saveSystemSettings();
             });
             this.els.soundToggle.addEventListener('change', (e) => {
-                this.settings.soundEnabled = e.target.checked;
+                this.settings.sfxEnabled = e.target.checked;
+                this.initAudioContext();
+                this.applyVolumes();
                 this.saveSystemSettings();
+            });
+            this.els.musicToggle.addEventListener('change', (e) => {
+                this.settings.musicEnabled = e.target.checked;
+                this.initAudioContext();
+                this.applyVolumes();
+                if (e.target.checked) this.startMusic(); else this.stopMusic();
+                this.saveSystemSettings();
+            });
+            this.els.musicVolumeSlider.addEventListener('input', (e) => {
+                this.settings.musicVolume = parseInt(e.target.value);
+                this.els.musicVolumeValue.textContent = `${this.settings.musicVolume}%`;
+                this.initAudioContext();
+                this.applyVolumes();
+                this.saveSystemSettings();
+            });
+            this.els.sfxVolumeSlider.addEventListener('input', (e) => {
+                this.settings.sfxVolume = parseInt(e.target.value);
+                this.els.sfxVolumeValue.textContent = `${this.settings.sfxVolume}%`;
+                this.initAudioContext();
+                this.applyVolumes();
+                this.saveSystemSettings();
+            });
+            this.els.sfxVolumeSlider.addEventListener('change', () => this.playSfx('click'));
+
+            // Browsers only allow audio after a user gesture: start music on the first interaction
+            const unlockAudio = () => {
+                this.initAudioContext();
+                if (this.settings.musicEnabled) this.startMusic();
+            };
+            ['pointerdown', 'click', 'keydown', 'touchend'].forEach(ev => window.addEventListener(ev, unlockAudio, { passive: true }));
+
+            // Small click sound on buttons (the spin / stop buttons have their own sounds)
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('button');
+                if (btn && btn.id !== 'global-spin-btn' && btn.id !== 'global-stop-btn') this.playSfx('click');
+            });
+
+            // Pause audio when the tab is hidden
+            document.addEventListener('visibilitychange', () => {
+                if (!this.audioCtx) return;
+                if (document.hidden) this.audioCtx.suspend(); else this.audioCtx.resume();
             });
             this.els.resetEliminatedBtn.addEventListener('click', () => this.resetEliminations());
             this.els.addItemBtn.addEventListener('click', () => { this.addNewItem(); this.saveSystemSettings(); });
+            this.els.swapAllBtn.addEventListener('click', () => { this.swapAllLabels(); this.saveSystemSettings(); });
+            this.els.removeAllBtn.addEventListener('click', () => this.removeAllItems());
 
             // Font size slider
             this.els.fontSizeSlider.addEventListener('input', (e) => {
@@ -1110,6 +2142,33 @@
                 this.drawAllWheels();
                 this.saveSystemSettings();
             });
+
+            this.els.fontSizeSliderEn.addEventListener('input', (e) => {
+                this.settings.labelFontSizeEn = parseInt(e.target.value);
+                this.els.fontSizeValueEn.textContent = `${this.settings.labelFontSizeEn}px`;
+                this.drawAllWheels();
+                this.saveSystemSettings();
+            });
+
+            // Which languages show on the wheel (at least one must stay on)
+            const bindWheelToggle = (el, key, otherEl, otherKey) => {
+                el.addEventListener('change', (e) => {
+                    this.settings[key] = e.target.checked;
+                    if (!this.settings[key] && !this.settings[otherKey]) {
+                        this.settings[otherKey] = true;
+                        otherEl.checked = true;
+                    }
+                    this.drawAllWheels();
+                    this.saveSystemSettings();
+                });
+            };
+            bindWheelToggle(this.els.wheelShowJa, 'wheelShowJa', this.els.wheelShowEn, 'wheelShowEn');
+            bindWheelToggle(this.els.wheelShowEn, 'wheelShowEn', this.els.wheelShowJa, 'wheelShowJa');
+
+            // Help / tutorial
+            this.els.helpBtn.addEventListener('click', () => this.els.tutorialModal.classList.add('active'));
+            this.els.tutorialCloseBtn.addEventListener('click', () => this.els.tutorialModal.classList.remove('active'));
+            this.els.tutorialLangBtn.addEventListener('click', () => this.toggleLanguage());
 
             this.els.applyFrenzyBtn.addEventListener('click', () => {
                 let val = parseInt(this.els.frenzyWheelsInput.value) || 1;
@@ -1141,6 +2200,9 @@
 
                 if (e.target.classList.contains('delete-btn')) {
                     this.removeItem(id);
+                    this.saveSystemSettings();
+                } else if (e.target.classList.contains('swap-btn')) {
+                    this.swapLabels(id);
                     this.saveSystemSettings();
                 } else if (e.target.classList.contains('img-upload-btn')) {
                     card.querySelector('.item-file-input').click();
@@ -1183,6 +2245,7 @@
                 else if (e.target.classList.contains('input-link')) item.image = e.target.value;
                 else if (e.target.classList.contains('input-color')) item.color = e.target.value;
 
+                this.renderWinnerPreview();
                 this.drawAllWheels();
                 this.saveSystemSettings();
             });
@@ -1192,6 +2255,12 @@
 
         init() {
             this.startPhysicsLoop();
+
+            // keep the marquee bulbs chasing while the wheel is at rest
+            setInterval(() => {
+                if (this.wheelsState.some(w => w.isDragging || Math.abs(w.angularVelocity) > 0)) return;
+                this.drawAllWheels();
+            }, 220);
         }
     }
 

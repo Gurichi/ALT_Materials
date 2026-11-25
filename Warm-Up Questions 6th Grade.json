@@ -1,0 +1,179 @@
+[
+  {
+    "id": 1,
+    "text": {
+      "en": "きのう何を食べた？",
+      "ja": "What did you eat yesterday?"
+    },
+    "desc": {
+      "en": "I ate ___.",
+      "ja": ""
+    },
+    "image": "",
+    "color": "#eab308",
+    "wheels": [
+      1
+    ],
+    "eliminated": false
+  },
+  {
+    "id": 2,
+    "text": {
+      "en": "一番の思い出は何ですか？",
+      "ja": "What is your best memory?"
+    },
+    "desc": {
+      "en": "My best memory is ___.",
+      "ja": ""
+    },
+    "image": "",
+    "color": "hsl(117, 70%, 45%)",
+    "wheels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "eliminated": false
+  },
+  {
+    "id": 3,
+    "text": {
+      "en": "昨日、何が楽しかった？",
+      "ja": "What did you enjoy yesterday?"
+    },
+    "desc": {
+      "en": "I enjoyed ___.",
+      "ja": "ここに詳細な説明文を入力します。"
+    },
+    "image": "",
+    "color": "hsl(316, 70%, 45%)",
+    "wheels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "eliminated": false
+  },
+  {
+    "id": 4,
+    "text": {
+      "en": "When is your birthday?",
+      "ja": "誕生日はいつですか？"
+    },
+    "desc": {
+      "en": "My birthday is ___.",
+      "ja": ""
+    },
+    "image": "",
+    "color": "hsl(279, 70%, 45%)",
+    "wheels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "eliminated": false
+  },
+  {
+    "id": 5,
+    "text": {
+      "en": "何が得意ですか？",
+      "ja": "What are you good at?"
+    },
+    "desc": {
+      "en": "I am good at ___.",
+      "ja": "ここに詳細な説明文を入力します。"
+    },
+    "image": "",
+    "color": "hsl(145, 70%, 45%)",
+    "wheels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "eliminated": false
+  },
+  {
+    "id": 6,
+    "text": {
+      "en": "何ができますか？",
+      "ja": "What do you like?"
+    },
+    "desc": {
+      "en": "I can ___.",
+      "ja": "ここに詳細な説明文を入力します。"
+    },
+    "image": "",
+    "color": "hsl(153, 70%, 45%)",
+    "wheels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "eliminated": false
+  },
+  {
+    "id": 7,
+    "text": {
+      "en": "どこに行きたいですか？",
+      "ja": "Where do you want to go?"
+    },
+    "desc": {
+      "en": "I want to go to ___.",
+      "ja": "ここに詳細な説明文を入力します。"
+    },
+    "image": "",
+    "color": "hsl(7, 70%, 45%)",
+    "wheels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "eliminated": false
+  },
+  {
+    "id": 8,
+    "text": {
+      "en": "どんな科目が好きですか？",
+      "ja": "What subject do you like?"
+    },
+    "desc": {
+      "en": "I like ___. ",
+      "ja": "ここに詳細な説明文を入力します。"
+    },
+    "image": "",
+    "color": "hsl(341, 70%, 45%)",
+    "wheels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "eliminated": false
+  },
+  {
+    "id": 9,
+    "text": {
+      "en": "何が欲しいですか？",
+      "ja": "What do you want?"
+    },
+    "desc": {
+      "en": "I want ___.",
+      "ja": "ここに詳細な説明文を入力します。"
+    },
+    "image": "",
+    "color": "hsl(55, 70%, 45%)",
+    "wheels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "eliminated": false
+  }
+]
