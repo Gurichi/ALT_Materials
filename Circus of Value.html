@@ -1502,8 +1502,13 @@
                 this.wheelsState.forEach(w => {
                     if (!w.isDragging && Math.abs(w.angularVelocity) > 0) {
                         const prevAngle = w.currentAngle;
-                        w.angularVelocity *= 0.975; // 摩擦係数 (slightly stronger = stops sooner)
-                        if (Math.abs(w.angularVelocity) < 0.04) w.angularVelocity *= 0.95; // no long slow crawl at the end
+                        if (w.stopping) {
+                            // Stop button pressed: strong friction, and a hard cap so it never takes longer than ~1 s
+                            w.angularVelocity *= (performance.now() - w.stopAt > 750) ? 0.5 : 0.82;
+                        } else {
+                            w.angularVelocity *= 0.975; // 摩擦係数 (slightly stronger = stops sooner)
+                            if (Math.abs(w.angularVelocity) < 0.04) w.angularVelocity *= 0.95; // no long slow crawl at the end
+                        }
                         w.currentAngle += w.angularVelocity;
 
                         const activeSegments = this.items.filter(item => item.wheels.includes(w.index) && !item.eliminated);
@@ -1620,6 +1625,7 @@
             const absV = Math.abs(w.angularVelocity);
             if (absV > 0.05) {
                 w.isSpinning = true;
+                w.stopping = false;
                 if (absV > 40) w.angularVelocity = Math.sign(w.angularVelocity) * 40;
                 this.playFrenzyMusic();
                 this.els.globalStopBtn.style.display = 'inline-flex';
@@ -1634,6 +1640,7 @@
             this.wheelsState.forEach(w => {
                 w.isDragging = false;
                 w.isSpinning = true;
+                w.stopping = false;
                 const randomPower = (Math.random() * 18 + 12) * (Math.random() > 0.5 ? 1 : -1);
                 w.angularVelocity = randomPower;
             });
@@ -1645,8 +1652,10 @@
             this.playSfx('brake');
             this.wheelsState.forEach(w => {
                 if (w.isSpinning) {
-                    // Rapidly decelerate to near-zero
+                    // Brake hard: the wheel is fully stopped in about 1 second or less
                     w.angularVelocity *= 0.08;
+                    w.stopping = true;
+                    w.stopAt = performance.now();
                 }
             });
             this.els.globalStopBtn.style.display = 'none';
