@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>English Penmanship — Study Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--crimson:#58181f;--crimson-d:#3b0e13;--crimson-a:#7a222c;--paper:#fdf8ee;--card:#f7efe1;--ink:#2b1d1a;--brass:#d4a84f;--brass-d:#9c7426;--wood1:#8b5638;--wood2:#59331e;--green:#2b7a4b}
+*{box-sizing:border-box}
+body{font-family:'Lora','Zen Maru Gothic',serif;background-color:var(--crimson);background-image:radial-gradient(circle at 88% 8%,rgba(255,218,150,.18),transparent 45%),repeating-linear-gradient(45deg,rgba(0,0,0,.04) 0 2px,transparent 2px 6px);color:var(--ink);margin:0;padding:16px;min-height:100vh}
+body.r{padding-right:146px}body.l{padding-left:146px}
+button{font-family:inherit;font-size:15px;padding:8px 13px;border-radius:8px;cursor:pointer;transition:.15s}
+button:active{transform:scale(.97)}
+.desk-header{max-width:1180px;margin:0 auto 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.bookplate{background:var(--card);border:2px solid var(--brass);border-radius:10px;padding:8px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.bookplate h1{margin:0;font-size:1.35rem;color:var(--crimson-d)}
+.subtitle{margin:2px 0 0;font-size:.8rem;color:#6b534b}
+.pin{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f6d992,var(--brass-d))}
+.pill{background:var(--crimson-d);color:#f9e8c9;border:1.5px solid var(--brass);padding:8px 16px;border-radius:999px;font-weight:700;font-size:.9rem}
+.study-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start}
+.binder{background:var(--card);border:2px solid #d5bfa0;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.32);overflow:hidden;display:flex;flex-direction:column;max-height:760px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--crimson-d)}
+.tab-btn{border:none;border-radius:0;background:transparent;color:#e6cca0;padding:10px 2px;font-weight:700;font-size:.78rem;border-bottom:3px solid transparent;line-height:1.3}
+.tab-btn b{display:block;font-size:1.15rem}
+.tab-btn.active{background:var(--card);color:var(--crimson-d);border-bottom-color:var(--brass)}
+.chap-head{padding:12px 14px 9px;border-bottom:1px dashed #c8b293}
+.chap-head h2{margin:0 0 3px;font-size:1rem;color:var(--crimson-d)}
+.chap-head p{margin:0;font-size:.76rem;color:#786058;line-height:1.45}
+#lessonList{padding:6px 8px 10px;overflow-y:auto;flex:1}
+.sec{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-d);font-weight:700;margin:12px 4px 5px;display:flex;align-items:center;gap:8px}
+.sec:after{content:"";flex:1;height:1px;background:#dcc9a8}
+.lesson{display:flex;align-items:center;justify-content:space-between;padding:7px 11px;margin-bottom:4px;border-radius:8px;background:#fffdf8;border:1px solid #e4d3b8;cursor:pointer;transition:.12s}
+.lesson:hover{border-color:var(--brass);transform:translateX(2px)}
+.lesson.active{background:#f4e3c3;border-color:var(--crimson);font-weight:700}
+.lesson .t{font-family:sans-serif;font-size:.95rem}
+.lesson .j{display:block;font-size:.7rem;color:#7d675e;font-weight:400}
+.lesson .r{display:flex;align-items:center;gap:6px;font-size:.76rem;color:#5c4942}
+.chk{width:20px;height:20px;border-radius:50%;border:1.5px solid #bfa788;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;color:transparent}
+.lesson.done .chk{background:var(--green);border-color:var(--green);color:#fff}
+.writing-desk{display:flex;flex-direction:column;gap:12px;min-width:0}
+.toolbar-card{background:var(--card);border:2px solid #d5bfa0;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.toolbar+.toolbar{margin-top:8px;padding-top:8px;border-top:1px dashed #cbb596}
+input[type=text]{font-size:16px;padding:7px 12px;border-radius:8px;border:1.5px solid #bfa788;background:#fffdf8;color:var(--ink);font-weight:700;width:190px;text-align:center}
+.brass-btn{background:linear-gradient(180deg,#f5dfa9,#d8b263);border:1px solid var(--brass-d);color:#362209;font-weight:700}
+.act{border:1.5px solid #bfa788;background:#fffcf6;color:var(--ink);font-weight:700}
+.listen{background:#e6f4ea;border-color:var(--green);color:#1b5231}
+.demo{background:#fff3d6;border-color:#d48806;color:#613d00}
+.score{background:var(--crimson);border-color:var(--crimson-d);color:#fff6e8}
+.score:hover{background:var(--crimson-a)}
+.notebook{position:relative;background:var(--paper);border:2px solid #cbb595;border-radius:12px;padding:8px 8px 8px 34px;box-shadow:0 12px 28px rgba(0,0,0,.36)}
+.holes{position:absolute;left:10px;top:40px;bottom:40px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.holes span{width:14px;height:14px;border-radius:50%;background:var(--crimson-d);box-shadow:inset 0 2px 4px rgba(0,0,0,.55)}
+.board{position:relative;width:100%;height:570px;background:var(--paper);border-radius:8px;overflow:hidden}
+.board canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+#guideCanvas{z-index:1;pointer-events:none}#demoCanvas{z-index:5;pointer-events:none}
+#drawCanvas{z-index:10;touch-action:none;cursor:crosshair}
+.row-tag{position:absolute;left:10px;font-size:11px;font-weight:700;color:#8c7765;background:rgba(253,248,238,.85);padding:2px 7px;border-radius:4px;z-index:3;pointer-events:none}
+#pen-cursor{position:absolute;font-size:34px;z-index:6;pointer-events:none;display:none;transform:translate(-4px,-30px)}
+.stamp{position:absolute;top:14px;right:16px;z-index:15;background:rgba(253,248,238,.96);border:3px solid var(--crimson);color:var(--crimson);border-radius:10px;padding:8px 14px;text-align:center;transform:rotate(-5deg) scale(.9);opacity:0;pointer-events:none;transition:.25s;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.stamp.visible{opacity:1;transform:rotate(-5deg) scale(1)}
+.stamp.passed{border-color:var(--green);color:var(--green)}
+#stampScore{font-size:1.55rem;font-weight:700;line-height:1.1}#stampMsg{font-size:.85rem;font-weight:700}#stampDetail{font-size:.72rem;opacity:.85}
+#letterBreakdown{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px;max-width:250px}
+.chip{font-family:sans-serif;font-size:.72rem;font-weight:700;padding:2px 6px;border-radius:5px;border:1px solid #d93025;background:#fdecea;color:#a51d14}
+.chip.good{border-color:var(--green);background:#e6f4ea;color:#1b5231}
+/* Wooden tray: fixed to the screen edge, outside the writing area */
+.wooden-tray{position:fixed;top:0;bottom:0;overflow-y:auto;justify-content:center;z-index:50;width:128px;background:linear-gradient(180deg,var(--wood1),var(--wood2));border:2px solid #3d2111;padding:12px 9px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.22)}
+body.r .wooden-tray{right:0;border-right:none;border-top:none;border-bottom:none;border-radius:0}
+body.l .wooden-tray{left:0;border-left:none;border-top:none;border-bottom:none;border-radius:0}
+.wooden-tray>*{flex-shrink:0}
+body.h .wooden-tray{display:none}
+body.h.l{padding-left:16px}body.h.r{padding-right:16px}
+#trayTab{display:none;position:fixed;top:50%;transform:translateY(-50%);z-index:50;padding:16px 9px;font-size:18px;background:linear-gradient(180deg,var(--wood1),var(--wood2));border:2px solid #3d2111;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+body.h #trayTab{display:block}
+body.l #trayTab{left:0;border-left:none;border-radius:0 10px 10px 0}
+body.r #trayTab{right:0;border-right:none;border-radius:10px 0 0 10px}
+.tray-divider{height:2px;background:rgba(0,0,0,.35)}
+.tool-btn{background:#fdf6e9;color:var(--ink);border:2px solid #c9b293;font-weight:700;font-size:13px;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:6px}
+.tool-btn.active{border-color:var(--brass);background:#fff2cc;box-shadow:0 0 0 2px var(--crimson-d)}
+.swap{background:linear-gradient(180deg,#f5dfa9,#d8b263);border-color:var(--brass-d)}
+.clear-btn{background:#fbe9e7;border-color:#d93025;color:#a51d14}
+.nib{width:11px;height:11px;border-radius:50%}
+.zoom-wrap{overflow:auto;border-radius:8px;max-height:640px}.zoom-sizer{position:relative}.board{transform-origin:0 0}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.sw{width:100%;aspect-ratio:1;padding:0;border-radius:50%;border:2px solid #fdf6e9}
+.sw.active{box-shadow:0 0 0 2px var(--brass),0 0 0 4px var(--crimson-d)}
+.tray-label{font-size:11px;font-weight:700;color:#f6e2c0;text-align:center;font-family:sans-serif}
+.tray-row{display:flex;gap:6px}.tray-row .tool-btn{flex:1;padding:8px 0;font-size:16px}
+#sizeRange{width:100%;accent-color:var(--brass)}
+@media(max-width:860px){
+ .study-layout{grid-template-columns:1fr}.binder{max-height:300px}
+ body.r,body.l{padding:12px 12px 150px}
+ .wooden-tray{top:auto;bottom:0;left:0!important;right:0!important;overflow:visible;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;border-radius:14px 14px 0 0!important;border:2px solid #3d2111;border-bottom:none;padding:8px}
+ .tray-divider,.swap{display:none}body.h.r,body.h.l{padding:12px}#trayTab{top:auto;bottom:0;left:50%!important;right:auto!important;transform:translateX(-50%);padding:8px 18px;border:2px solid #3d2111;border-bottom:none;border-radius:10px 10px 0 0!important}.swatches{grid-template-columns:repeat(5,28px)}.sizebox{width:120px}
+}
+</style>
+</head>
+<body class="l">
+<header class="desk-header">
+  <div class="bookplate"><span class="pin"></span><div><h1>English Penmanship</h1><p class="subtitle">英語ペン習字練習帳 • Warm Study Edition</p></div><span class="pin"></span></div>
+  <span class="pill" id="overallProgress">Completed: 0 / 0</span>
+</header>
+
+<main class="study-layout">
+  <aside class="binder">
+    <div class="tabs">
+      <button class="tab-btn active" data-k="alpha" onclick="switchMode('alpha')"><b>Aa</b>1. Letters</button>
+      <button class="tab-btn" data-k="words" onclick="switchMode('words')"><b>📖</b>2. Words</button>
+      <button class="tab-btn" data-k="sentences" onclick="switchMode('sentences')"><b>✍️</b>3. Sentences</button>
+    </div>
+    <div class="chap-head"><h2 id="chapTitle"></h2><p id="chapHint"></p></div>
+    <div id="lessonList"></div>
+  </aside>
+
+  <section class="writing-desk">
+    <div class="toolbar-card">
+      <div class="toolbar">
+        <button class="brass-btn" onclick="step(-1)">⬅ Prev</button>
+        <input type="text" id="wordInput" maxlength="22" placeholder="Type text...">
+        <button class="brass-btn" onclick="setCustom()">Set</button>
+        <button class="brass-btn" onclick="step(1)">Next ➡</button>
+      </div>
+      <div class="toolbar">
+        <button class="act listen" onclick="speak()">🔊 Listen</button>
+        <button class="act demo" onclick="animateDemo()">✍️ Show How to Write</button>
+        <button class="act score" onclick="scoreAll()">💮 Check &amp; Score</button>
+      </div>
+    </div>
+    <div class="notebook">
+      <div class="holes"><span></span><span></span><span></span><span></span></div>
+      <div class="zoom-wrap"><div class="zoom-sizer" id="zsizer"><div class="board" id="board">
+        <div class="row-tag" style="top:8px">Row 1: Trace (なぞり書き)</div>
+        <div class="row-tag" style="top:293px">Row 2: Freehand (じぶんで書く)</div>
+        <canvas id="guideCanvas"></canvas><canvas id="demoCanvas"></canvas>
+        <div id="pen-cursor">✏️</div>
+        <canvas id="drawCanvas"></canvas>
+        <div class="stamp" id="scoreStamp"><div id="stampScore"></div><div id="stampMsg"></div><div id="stampDetail"></div><div id="letterBreakdown"></div></div>
+      </div></div></div>
+    </div>
+  </section>
+</main>
+
+<!-- Wooden pen tray, docked to the screen edge (outside the notebook) -->
+<button id="trayTab" onclick="toggleTray()" title="Show pen tray">🖊️</button>
+<aside class="wooden-tray" id="tray">
+  <button class="tool-btn swap" onclick="swapSide()">⇄ Side</button>
+  <button class="tool-btn" onclick="toggleTray()" title="Hide tray">✕ Hide</button>
+  <div class="tray-divider"></div>
+  <div class="tray-label">Ink color</div>
+  <div class="swatches">
+    <button class="sw active" style="background:#1b1b1b" title="Black" onclick="setColor('#1b1b1b',this)"></button>
+    <button class="sw" style="background:#0056b3" title="Blue" onclick="setColor('#0056b3',this)"></button>
+    <button class="sw" style="background:#d93025" title="Red" onclick="setColor('#d93025',this)"></button>
+    <button class="sw" style="background:#2b7a4b" title="Green" onclick="setColor('#2b7a4b',this)"></button>
+    <button class="sw" style="background:#7b3fa0" title="Purple" onclick="setColor('#7b3fa0',this)"></button>
+  </div>
+  <div class="sizebox"><div class="tray-label" id="sizeLabel">Pen size: 5.5</div>
+    <input type="range" id="sizeRange" min="2" max="14" step="0.5" value="5.5" oninput="setSize(this.value)"></div>
+  <button class="tool-btn" id="eraserBtn" onclick="toggleEraser(this)">🧽 Eraser</button>
+  <div class="tray-divider"></div>
+  <div class="tray-label">Zoom <span id="zlabel">100%</span></div>
+  <div class="tray-row"><button class="tool-btn" onclick="zoom(-.25)" title="Zoom out">🔍−</button><button class="tool-btn" onclick="zoom(.25)" title="Zoom in">🔍+</button></div>
+  <div class="tray-divider"></div>
+  <button class="tool-btn" onclick="undo()">↩️ Undo</button>
+  <button class="tool-btn clear-btn" onclick="clearBoard()">🗑️ Clear</button>
+</aside>
+
+<script>
+const $=id=>document.getElementById(id);
+const board=$('board'),gC=$('guideCanvas'),gX=gC.getContext('2d'),dC=$('demoCanvas'),dX=dC.getContext('2d'),wC=$('drawCanvas'),wX=wC.getContext('2d'),input=$('wordInput'),pen=$('pen-cursor'),stamp=$('scoreStamp');
+const ROW=[215,500],PASS=70;
+
+/* ---------- Curriculum: the app knows exactly what each lesson contains ---------- */
+const UP='ABCDEFGHIJKLMNOPQRSTUVWXYZ',LO=UP.toLowerCase();
+const W=a=>a.map(x=>({text:x[0],jp:x[1]}));
+const CH={
+ alpha:{title:'Chapter 1 · Letters',hint:'Learn each shape. Trace on Row 1, then write from memory on Row 2.',sections:[
+  {name:'Capital letters',items:[...UP].map(c=>({text:c,jp:'Capital '+c}))},
+  {name:'Small letters',items:[...LO].map(c=>({text:c,jp:'Small '+c}))},
+  {name:'Capital + small',items:[...UP].map((c,i)=>({text:c+LO[i],jp:'Letter '+c+LO[i]}))}]},
+ words:{title:'Chapter 2 · Words',hint:'Watch the spacing: letters sit on the blue line and touch the lines they should.',sections:[
+  {name:'Animals',items:W([['cat','ねこ'],['dog','いぬ'],['fish','さかな'],['bird','とり'],['rabbit','うさぎ']])},
+  {name:'At school',items:W([['pen','ペン'],['desk','つくえ'],['book','ほん'],['bag','かばん'],['school','学校']])},
+  {name:'Food',items:W([['apple','りんご'],['milk','ぎゅうにゅう'],['bread','パン'],['cake','ケーキ'],['egg','たまご']])},
+  {name:'Play & colors',items:W([['kite','たこ'],['ball','ボール'],['red','赤'],['blue','青'],['green','緑']])}]},
+ sentences:{title:'Chapter 3 · Sentences',hint:'Start with a capital, leave a finger-space between words, end with a mark.',sections:[
+  {name:'Greetings',items:W([['Hello!','こんにちは！'],['Good job!','よくできました！'],['How are you?','お元気ですか？'],['I am fine.','元気です。']])},
+  {name:'About me',items:W([['I am Ken.','私はケンです。'],['I like dogs.','私は犬が好きです。'],['I have a cat.','私は猫を飼っています。']])},
+  {name:'Around me',items:W([['It is a pen.','それはペンです。'],['This is a desk.','これは机です。'],['I can run.','私は走れます。']])}]}
+};
+Object.values(CH).forEach(c=>c.items=c.sections.flatMap(s=>s.items));
+
+/* ---------- Glyph centre-lines (cap 80 · x-height 155 · baseline 220 · descender 275) ---------- */
+const strokeMap={
+'A':['M 50 80 L 10 220','M 50 80 L 90 220','M 23 165 L 77 165'],
+'a':['M 68 172 C 62 152, 28 153, 28 188 C 28 221, 62 221, 69 188 L 69 164 L 69 220'],
+'B':['M 16 80 L 16 220','M 16 80 C 90 80, 90 150, 16 150','M 16 150 C 96 150, 96 220, 16 220'],
+'b':['M 30 80 L 30 220','M 30 172 C 36 155, 70 155, 70 188 C 70 220, 36 220, 30 203'],
+'C':['M 86 105 C 68 78, 12 80, 12 150 C 12 220, 68 222, 86 195'],
+'c':['M 68 170 C 58 154, 30 155, 30 188 C 30 220, 58 221, 68 205'],
+'D':['M 16 80 L 16 220','M 16 80 C 100 80, 100 220, 16 220'],
+'d':['M 68 172 C 62 155, 30 155, 30 188 C 30 220, 62 220, 68 203','M 69 80 L 69 220'],
+'E':['M 18 80 L 18 220','M 18 80 L 86 80','M 18 150 L 76 150','M 18 220 L 88 220'],
+'e':['M 30 187 L 70 187 C 70 154, 30 154, 30 188 C 30 220, 60 221, 68 206'],
+'F':['M 18 80 L 18 220','M 18 80 L 88 80','M 18 150 L 76 150'],
+'f':['M 64 94 C 58 79, 44 80, 44 106 L 44 220','M 30 155 L 62 155'],
+'G':['M 86 105 C 68 78, 12 80, 12 150 C 12 220, 68 222, 86 200 L 86 154 L 50 154'],
+'g':['M 68 172 C 62 155, 30 155, 30 188 C 30 220, 62 220, 68 203','M 69 155 L 69 252 C 69 275, 40 275, 32 260'],
+'H':['M 16 80 L 16 220','M 84 80 L 84 220','M 16 150 L 84 150'],
+'h':['M 30 80 L 30 220','M 30 174 C 38 155, 70 155, 70 180 L 70 220'],
+'I':['M 50 80 L 50 220'],
+'i':['M 50 155 L 50 220','M 50 124 L 50 129'],
+'J':['M 72 80 L 72 192 C 72 221, 18 221, 14 196'],
+'j':['M 54 155 L 54 252 C 54 275, 32 275, 28 260','M 54 124 L 54 129'],
+'K':['M 18 80 L 18 220','M 86 80 L 18 155','M 32 138 L 88 220'],
+'k':['M 30 80 L 30 220','M 68 155 L 30 192','M 42 178 L 70 220'],
+'L':['M 18 80 L 18 220','M 18 220 L 86 220'],
+'l':['M 50 80 L 50 220'],
+'M':['M 12 220 L 12 80','M 12 80 L 50 165','M 88 80 L 50 165','M 88 80 L 88 220'],
+'m':['M 20 155 L 20 220','M 20 172 C 26 155, 50 155, 50 178 L 50 220','M 50 172 C 56 155, 80 155, 80 178 L 80 220'],
+'N':['M 16 220 L 16 80','M 16 80 L 84 220','M 84 220 L 84 80'],
+'n':['M 30 155 L 30 220','M 30 174 C 38 155, 70 155, 70 180 L 70 220'],
+'O':['M 50 80 C 2 80, 2 220, 50 220 C 98 220, 98 80, 50 80'],
+'o':['M 50 155 C 24 155, 24 220, 50 220 C 76 220, 76 155, 50 155'],
+'P':['M 16 80 L 16 220','M 16 80 C 96 80, 96 154, 16 154'],
+'p':['M 30 155 L 30 275','M 30 172 C 36 155, 70 155, 70 188 C 70 220, 36 220, 30 203'],
+'Q':['M 50 80 C 2 80, 2 220, 50 220 C 98 220, 98 80, 50 80','M 60 190 L 92 222'],
+'q':['M 68 172 C 62 155, 30 155, 30 188 C 30 220, 62 220, 68 203','M 69 155 L 69 275'],
+'R':['M 16 80 L 16 220','M 16 80 C 94 80, 94 152, 16 152','M 48 152 L 88 220'],
+'r':['M 34 155 L 34 220','M 34 175 C 42 155, 60 154, 68 163'],
+'S':['M 82 100 C 68 78, 16 80, 16 112 C 16 152, 84 146, 84 190 C 84 221, 22 222, 14 198'],
+'s':['M 66 168 C 56 154, 32 155, 32 172 C 32 190, 68 186, 68 205 C 68 220, 36 221, 30 206'],
+'T':['M 12 80 L 88 80','M 50 80 L 50 220'],
+'t':['M 50 88 L 50 220','M 30 155 L 70 155'],
+'U':['M 16 80 L 16 182 C 16 221, 84 221, 84 182 L 84 80'],
+'u':['M 30 155 L 30 196 C 30 220, 62 220, 69 200','M 69 155 L 69 220'],
+'V':['M 12 80 L 50 220','M 88 80 L 50 220'],
+'v':['M 28 155 L 50 220','M 72 155 L 50 220'],
+'W':['M 8 80 L 28 220','M 50 120 L 28 220','M 50 120 L 72 220','M 92 80 L 72 220'],
+'w':['M 20 155 L 35 220','M 50 172 L 35 220','M 50 172 L 65 220','M 80 155 L 65 220'],
+'X':['M 14 80 L 86 220','M 86 80 L 14 220'],
+'x':['M 30 155 L 70 220','M 70 155 L 30 220'],
+'Y':['M 12 80 L 50 150','M 88 80 L 50 150','M 50 150 L 50 220'],
+'y':['M 30 155 L 50 218','M 70 155 L 38 275'],
+'Z':['M 14 80 L 86 80','M 86 80 L 14 220','M 14 220 L 86 220'],
+'z':['M 30 155 L 70 155','M 70 155 L 30 220','M 30 220 L 70 220'],
+'.':['M 50 215 L 50 221'],
+'!':['M 50 85 L 50 185','M 50 215 L 50 221'],
+'?':['M 26 112 C 26 78, 76 78, 76 115 C 76 142, 50 148, 50 182','M 50 215 L 50 221']
+};
+
+/* ---------- Geometry helpers ---------- */
+function poly(d){const t=d.match(/[MLC]|-?[\d.]+/g),o=[];let i=0,cx=0,cy=0;
+ while(i<t.length){const c=t[i++];
+  if(c=='M'){cx=+t[i++];cy=+t[i++];o.push({x:cx,y:cy})}
+  else if(c=='L'){const x=+t[i++],y=+t[i++];for(let k=1;k<=12;k++)o.push({x:cx+(x-cx)*k/12,y:cy+(y-cy)*k/12});cx=x;cy=y}
+  else{const a=[0,0,0,0,0,0].map(()=>+t[i++]);for(let k=1;k<=24;k++){const u=k/24,m=1-u;o.push({x:m*m*m*cx+3*m*m*u*a[0]+3*m*u*u*a[2]+u*u*u*a[4],y:m*m*m*cy+3*m*m*u*a[1]+3*m*u*u*a[3]+u*u*u*a[5]})}cx=a[4];cy=a[5]}}
+ return o}
+function dense(pts,step){const o=[pts[0]];let a=pts[0],acc=0;
+ for(let i=1;i<pts.length;i++){const b=pts[i];let d=Math.hypot(b.x-a.x,b.y-a.y);
+  while(d>0&&acc+d>=step){const t=(step-acc)/d;a={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};o.push(a);d=Math.hypot(b.x-a.x,b.y-a.y);acc=0}
+  acc+=d;a=b}
+ const l=pts[pts.length-1];if(o.length<2||Math.hypot(l.x-o[o.length-1].x,l.y-o[o.length-1].y)>1)o.push(l);return o}
+function norm(strokes,minDim){const f=strokes.flat(),xs=f.map(p=>p.x),ys=f.map(p=>p.y);
+ const b={minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)};
+ const sc=Math.max(b.maxX-b.minX,b.maxY-b.minY,minDim),cx=(b.minX+b.maxX)/2,cy=(b.minY+b.maxY)/2;
+ return{s:strokes.map(st=>st.map(p=>({x:(p.x-cx)/sc,y:(p.y-cy)/sc}))),b}}
+
+/* Fit every glyph to its lines: the stroke's EDGE (centre-line + half the ribbon) touches, never crosses, the line.
+   caps/ascenders: top line -> blue baseline · x-height letters: red dotted line -> baseline
+   descenders (g j p q y): red dotted line -> bottom line · dots (i, j) sit above the red line */
+const HW=6;
+const SP=ch=>/[A-Z]|[!?]/.test(ch)||'bdfhkl'.includes(ch)?[80,220]:ch=='t'?[100,220]:'gjpqy'.includes(ch)?[155,275]:[155,220];
+function fit(ch){let st=strokeMap[ch].map(poly);
+ if(ch=='.'){const m=Math.max(...st.flat().map(p=>p.y));return st.map(s=>s.map(p=>({x:p.x,y:p.y-(m-(220-HW))})))}
+ const body=('ij'.includes(ch)?st.slice(0,1):st).flat(),ys=body.map(p=>p.y),xs=body.map(p=>p.x),y0=Math.min(...ys),y1=Math.max(...ys),
+  cx=(Math.min(...xs)+Math.max(...xs))/2,[t,b]=SP(ch),k=(b-t-2*HW)/(y1-y0);
+ return st.map(s=>s.map(p=>({x:cx+(p.x-cx)*k,y:t+HW+(p.y-y0)*k})))}
+const G={};
+for(const ch in strokeMap){const st=fit(ch),f=st.flat(),xs=f.map(p=>p.x),ys=f.map(p=>p.y);
+ G[ch]={st,minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)};
+ G[ch].n=norm(st.map(s=>dense(s,4)),40)}
+
+/* ---------- Layout: one uniform scale (no stretching), spacing from each glyph's real width ---------- */
+let lay={s:1,items:[]};
+function layout(t){const bw=board.clientWidth;
+ const a=[...t].map(c=>c==' '?46:G[c]?G[c].maxX-G[c].minX+24:0),tot=a.reduce((x,y)=>x+y,0)||1;
+ const s=Math.min(1.15,Math.max(.5,bw*.9/tot));let x=(bw-tot*s)/2;
+ const items=[...t].map((ch,i)=>{const g=G[ch],o={ch,g,s};
+  if(g){o.ox=x+12*s-g.minX*s;o.lx0=x+12*s;o.lx1=o.lx0+(g.maxX-g.minX)*s;o.cx=(o.lx0+o.lx1)/2}
+  x+=a[i]*s;return o});
+ return{s,items:items.filter(i=>i.g)}}
+const P=(c,p,base)=>({x:c.ox+p.x*c.s,y:base+(p.y-220)*c.s});
+
+/* ---------- Guide rendering ---------- */
+function setupCanvas(c,x){const d=(window.devicePixelRatio||1)*Math.max(1,Z);c.width=board.clientWidth*d;c.height=board.clientHeight*d;x.setTransform(d,0,0,d,0,0);x.lineCap='round';x.lineJoin='round'}
+function resizeAll(){[[gC,gX],[dC,dX],[wC,wX]].forEach(a=>setupCanvas(...a));drawGuide();redraw()}
+addEventListener('resize',resizeAll);
+
+function path(x,pts){x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y))}
+function drawGuide(){stopDemo();const w=board.clientWidth,h=board.clientHeight;gX.clearRect(0,0,w,h);
+ lay=layout(input.value);const s=lay.s;
+ ROW.forEach(b=>{gX.fillStyle='rgba(70,120,210,.06)';gX.fillRect(0,b-65*s,w,65*s);
+  [[b-140*s,'#c9bba5',1.5,[]],[b-65*s,'#e39a94',1.5,[8,7]],[b,'#4f86d6',2.5,[]],[b+55*s,'#c9bba5',1.5,[]]].forEach(([y,c,lw,d])=>{gX.strokeStyle=c;gX.lineWidth=lw;gX.setLineDash(d);gX.beginPath();gX.moveTo(0,y);gX.lineTo(w,y);gX.stroke()});gX.setLineDash([])});
+ gX.strokeStyle='#e4d6be';gX.lineWidth=2;gX.setLineDash([4,4]);gX.beginPath();gX.moveTo(0,285);gX.lineTo(w,285);gX.stroke();gX.setLineDash([]);
+ const each=f=>lay.items.forEach(c=>c.g.st.forEach((st,i)=>f(st.map(p=>P(c,p,ROW[0])),i)));
+ gX.strokeStyle='#eadfca';gX.lineWidth=2*HW*s;each(p=>{path(gX,p);gX.stroke()});      // soft ribbon
+ gX.strokeStyle='#a8977a';gX.lineWidth=1.8;gX.setLineDash([2,7]);each(p=>{path(gX,p);gX.stroke()});gX.setLineDash([]); // centre dots
+ if(lay.items.length<=10){const r=Math.max(7,8.5*s);gX.font='bold '+Math.round(r*1.2)+'px sans-serif';gX.textAlign='center';gX.textBaseline='middle';
+  each((p,i)=>{const x=p[0].x-r*.9,y=p[0].y-r*.9;gX.fillStyle=i?'#1d4ed8':'#b91c1c';gX.beginPath();gX.arc(x,y,r,0,7);gX.fill();gX.fillStyle='#fff';gX.fillText(i+1,x,y+.5)})}}
+
+/* ---------- Demo animation ---------- */
+let anim=null;
+function stopDemo(){if(anim)cancelAnimationFrame(anim);anim=null;dX.clearRect(0,0,9999,9999);pen.style.display='none'}
+function animateDemo(){stopDemo();const seq=[];
+ lay.items.forEach(c=>c.g.st.forEach(st=>seq.push(dense(st.map(p=>P(c,p,ROW[0])),4))));
+ if(!seq.length)return;let si=0,pi=0;pen.style.display='block';dX.strokeStyle='#d97706';dX.lineWidth=Math.max(5,8*lay.s);
+ (function f(){if(si>=seq.length){pen.style.display='none';return}
+  const p=seq[si];if(pi<p.length-1){dX.beginPath();dX.moveTo(p[pi].x,p[pi].y);dX.lineTo(p[pi+1].x,p[pi+1].y);dX.stroke();pen.style.left=p[pi+1].x+'px';pen.style.top=p[pi+1].y+'px';pi++}else{si++;pi=0}
+  anim=requestAnimationFrame(f)})()}
+
+/* ---------- Drawing (strokes are stored with colour so undo / eraser stay accurate) ---------- */
+let S=[],hist=[],cur=null,tool={c:'#1b1b1b',e:false,w:5.5},Z=1;
+function drawStroke(st){const p=st.pts;wX.strokeStyle=st.c;wX.lineWidth=st.w||5.5;wX.beginPath();wX.moveTo(p[0].x,p[0].y);
+ if(p.length<3)wX.lineTo(p[p.length-1].x+.01,p[p.length-1].y);
+ else{for(let i=1;i<p.length-1;i++)wX.quadraticCurveTo(p[i].x,p[i].y,(p[i].x+p[i+1].x)/2,(p[i].y+p[i+1].y)/2);wX.lineTo(p[p.length-1].x,p[p.length-1].y)}wX.stroke()}
+function redraw(){wX.clearRect(0,0,9999,9999);S.forEach(drawStroke);if(cur)drawStroke(cur)}
+const pos=e=>{const r=wC.getBoundingClientRect();return{x:(e.clientX-r.left)/Z,y:(e.clientY-r.top)/Z}};
+const snap=()=>{hist.push(S.slice());if(hist.length>40)hist.shift()};
+function erase(p){const n=S.filter(st=>!st.pts.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<16));if(n.length!==S.length){S=n;redraw()}}
+wC.addEventListener('pointerdown',e=>{stopDemo();wC.setPointerCapture(e.pointerId);const p=pos(e);snap();
+ if(tool.e){cur={erase:1};erase(p)}else{cur={c:tool.c,w:tool.w,pts:[p]};redraw()}});
+wC.addEventListener('pointermove',e=>{if(!cur)return;const p=pos(e);if(cur.erase)erase(p);else{cur.pts.push(p);redraw()}});
+function endStroke(){if(cur&&!cur.erase&&cur.pts.length){if(cur.pts.length==1)cur.pts.push({...cur.pts[0]});S.push(cur)}cur=null;redraw()}
+wC.addEventListener('pointerup',endStroke);wC.addEventListener('pointercancel',endStroke);
+function undo(){if(!hist.length)return;S=hist.pop();stamp.classList.remove('visible');redraw()}
+function clearBoard(){snap();S=[];stamp.classList.remove('visible','passed');redraw()}
+function setColor(c,btn){document.querySelectorAll('.sw').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$('eraserBtn').classList.remove('active');tool.c=c;tool.e=false}
+function toggleEraser(btn){tool.e=!tool.e;btn.classList.toggle('active',tool.e)}
+function setSize(v){tool.w=+v;$('sizeLabel').textContent='Pen size: '+v}
+function zoom(d){Z=Math.min(2.5,Math.max(1,+(Z+d).toFixed(2)));$('zsizer').style.width=Z*100+'%';$('zsizer').style.height=570*Z+'px';
+ board.style.width=100/Z+'%';board.style.transform=`scale(${Z})`;$('zlabel').textContent=Math.round(Z*100)+'%';resizeAll()}
+function toggleTray(){document.body.classList.toggle('h');setTimeout(resizeAll,50)}
+function swapSide(){document.body.classList.toggle('r');document.body.classList.toggle('l');setTimeout(resizeAll,50)}
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'){e.preventDefault();undo()}});
+
+/* ---------- Recognition ----------
+   Per letter: (1) shape overlap with the target (every stroke counts equally, so dots and
+   crossbars matter), (2) size vs the lines, (3) sits on the baseline, (4) stroke count, and
+   (5) a confusion check: if the drawing matches a DIFFERENT letter clearly better, it fails. */
+const TOL2=.12*.12;
+const near=(p,T)=>T.some(st=>st.some(q=>(p.x-q.x)**2+(p.y-q.y)**2<TOL2));
+const avg=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+function match(U,T){const c=avg(T.map(st=>avg(st.map(p=>near(p,U)?1:0)))),p=avg(U.map(st=>avg(st.map(q=>near(q,T)?1:0))));return c+p?2*c*p/(c+p):0}
+const twin=(a,b)=>a.toLowerCase()==b.toLowerCase()||('Il'.includes(a)&&'Il'.includes(b));
+
+function rowScore(r){const s=lay.s,L=lay.items,base=ROW[r],lo=r?285:0,hi=r?570:285;
+ const info=S.filter(st=>{const y=avg(st.pts.map(p=>p.y));return y>=lo&&y<hi&&(st.pts.length<3||st.pts.reduce((d,p,i)=>i?d+Math.hypot(p.x-st.pts[i-1].x,p.y-st.pts[i-1].y):0,0)>5)})
+  .map(st=>{const xs=st.pts.map(p=>p.x),x0=Math.min(...xs),x1=Math.max(...xs);return{st,x0,x1,cx:(x0+x1)/2}});
+ if(!info.length)return null;
+ let groups=L.map(()=>[]);const cl=[];
+ [...info].sort((a,b)=>a.x0-b.x0).forEach(i=>{const c=cl[cl.length-1];if(c&&i.x0<c.x1-2){c.m.push(i);c.x1=Math.max(c.x1,i.x1)}else cl.push({m:[i],x1:i.x1})});
+ if(r&&cl.length==L.length)cl.forEach((c,k)=>groups[k]=c.m);           // freehand: letters found by clustering
+ else{const u0=Math.min(...info.map(i=>i.x0)),u1=Math.max(...info.map(i=>i.x1)),t0=L[0].lx0,t1=L.at(-1).lx1;
+  info.forEach(i=>{let x=i.cx;if(r&&u1>u0)x=t0+(x-u0)/(u1-u0)*(t1-t0);
+   let b=0,bd=1e9;L.forEach((c,k)=>{const d=Math.abs(c.cx-x);if(d<bd){bd=d;b=k}});if(r||bd<s*60)groups[b].push(i)})}
+ const letters=L.map((c,k)=>{const u=groups[k].map(i=>i.st.pts);if(!u.length)return{ch:c.ch,sc:0,note:''};
+  const un=norm(u.map(p=>dense(p,4)),40*s),sh=match(un.s,c.g.n.s);
+  let alt='',as=0;for(const ch in G){if(twin(ch,c.ch))continue;const v=match(un.s,G[ch].n.s);if(v>as){as=v;alt=ch}}
+  let size=1,bs=1;const tH=(c.g.maxY-c.g.minY)*s;
+  if(tH>30){const q=(un.b.maxY-un.b.minY)/tH;size=q<.7?q/.7:q>1.45?1.45/q:1;bs=Math.max(0,1-Math.abs(un.b.maxY-(base+(c.g.maxY-220)*s))/(.4*tH))}
+  const cnt=Math.max(.6,1-.12*Math.abs(u.length-c.g.st.length));
+  let v=(sh*.7+size*.15+bs*.15)*cnt*100,note='';
+  if(as>sh+.08&&as>.6){v=Math.min(v,55);note=alt}
+  return{ch:c.ch,sc:Math.round(Math.max(0,Math.min(100,v))),note}});
+ return{avg:Math.round(avg(letters.map(l=>l.sc))),letters}}
+
+function scoreAll(){const word=input.value.trim();if(!word)return;lay=layout(word);if(!lay.items.length)return;
+ const r1=rowScore(0),r2=rowScore(1);
+ if(!r1&&!r2){alert('Please write on the lines first! (線の上に書いてみてください)');return}
+ let fin,detail,letters;
+ if(r1&&r2){fin=Math.round(r1.avg*.4+r2.avg*.6);detail=`Trace: ${r1.avg}% • Free: ${r2.avg}%`;letters=r1.letters.map((l,i)=>({ch:l.ch,sc:Math.round(l.sc*.4+r2.letters[i].sc*.6),note:r2.letters[i].note||l.note}))}
+ else{const r=r1||r2;fin=r.avg;detail=(r1?'Row 1 Trace: ':'Row 2 Free: ')+r.avg+'%';letters=r.letters}
+ const ok=fin>=PASS;
+ $('stampScore').textContent=fin+'%';$('stampMsg').textContent=ok?'よくできました！(Passed!)':'もう少し！(Try again!)';$('stampDetail').textContent=detail;
+ $('letterBreakdown').innerHTML=letters.map(l=>`<span class="chip ${l.sc>=PASS?'good':''}">${l.ch}: ${l.sc}%${l.sc<PASS&&l.note?` (looks like “${l.note}”)`:''}</span>`).join('');
+ stamp.classList.add('visible');stamp.classList.toggle('passed',ok);
+ const p=progress[word];progress[word]={score:Math.max(p?.score||0,fin),passed:!!(p?.passed||ok)};
+ try{localStorage.setItem('penmanship_v3',JSON.stringify(progress))}catch(e){}renderSidebar()}
+
+/* ---------- Lessons / navigation ---------- */
+let mode='alpha',idx=0,progress={};
+try{progress=JSON.parse(localStorage.getItem('penmanship_v3')||'{}')}catch(e){}
+function renderSidebar(){const c=CH[mode];$('chapTitle').textContent=c.title;$('chapHint').textContent=c.hint+' Score '+PASS+'%+ for a green ✓.';
+ const el=$('lessonList');el.innerHTML='';let n=0;
+ c.sections.forEach(sec=>{const h=document.createElement('div');h.className='sec';h.textContent=sec.name;el.appendChild(h);
+  sec.items.forEach(it=>{const i=n++,rec=progress[it.text],d=document.createElement('div');
+   d.className='lesson'+(i==idx?' active':'')+(rec?.passed?' done':'');
+   d.innerHTML=`<div><span class="t">${it.text}</span><span class="j">${it.jp}</span></div><div class="r">${rec?.score?rec.score+'%':''}<span class="chk">✓</span></div>`;
+   d.onclick=()=>{idx=i;load(it.text)};el.appendChild(d)})});
+ const all=Object.values(CH).flatMap(c=>c.items);$('overallProgress').textContent=`Completed: ${all.filter(i=>progress[i.text]?.passed).length} / ${all.length}`;
+ el.querySelector('.active')?.scrollIntoView({block:'nearest'})}
+function load(t){input.value=t;stamp.classList.remove('visible','passed');S=[];hist=[];drawGuide();redraw();renderSidebar()}
+function switchMode(m){mode=m;idx=0;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.k==m));load(CH[m].items[0].text)}
+function step(d){const l=CH[mode].items;idx=(idx+d+l.length)%l.length;load(l[idx].text)}
+function setCustom(){const v=[...input.value].filter(c=>c==' '||G[c]).join('').trim();if(v!==input.value.trim())alert('Only letters and . ! ? can be written here.');if(v)load(v)}
+/* Sound only plays when the student presses Listen. Picks the most natural English voice installed. */
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));if(!v.length)return;
+ const sc=x=>(/natural|neural|online/i.test(x.name)?100:0)+(/google/i.test(x.name)?60:0)+(/samantha|ava|allison|aria|jenny|libby|sonia|serena|karen|daniel|siri|premium|enhanced/i.test(x.name)?40:0)+(/en[-_]US/i.test(x.lang)?10:0)+(x.localService?0:5);
+ voice=v.sort((a,b)=>sc(b)-sc(a))[0]}catch(e){}}
+try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
+function speak(){try{const u=new SpeechSynthesisUtterance(input.value);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=.9;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+resizeAll();load(CH.alpha.items[0].text);
+</script>
+</body>
+</html>
